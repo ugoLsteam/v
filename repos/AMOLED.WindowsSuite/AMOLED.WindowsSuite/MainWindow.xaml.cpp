@@ -292,6 +292,11 @@ namespace winrt::AMOLED_WindowsSuite::implementation
         memoryText << memory.percent << L"%  •  " << FormatBytes(memory.used) << L" / " << FormatBytes(memory.total);
         memoryValue_.Text(memoryText.str());
 
+        DWORD previouslySelectedPid = 0;
+        const auto previousIndex = processList_.SelectedIndex();
+        if (previousIndex >= 0 && static_cast<size_t>(previousIndex) < processIds_.size())
+            previouslySelectedPid = processIds_[static_cast<size_t>(previousIndex)];
+
         processList_.Items().Clear();
         processIds_.clear();
         processNames_.clear();
@@ -321,6 +326,12 @@ namespace winrt::AMOLED_WindowsSuite::implementation
             } while (Process32NextW(snapshot, &entry));
         }
         CloseHandle(snapshot);
+
+        if (previouslySelectedPid != 0) {
+            const auto selected = std::find(processIds_.begin(), processIds_.end(), previouslySelectedPid);
+            if (selected != processIds_.end())
+                processList_.SelectedIndex(static_cast<int32_t>(std::distance(processIds_.begin(), selected)));
+        }
     }
 
     void MainWindow::ShowSettings()
