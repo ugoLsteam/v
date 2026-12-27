@@ -37,6 +37,7 @@ namespace winrt::AMOLED_WindowsSuite::implementation
         Microsoft::UI::Xaml::Controls::TextBlock memoryValue_{ nullptr };
         Microsoft::UI::Xaml::Controls::ListView processList_{ nullptr };
         std::vector<DWORD> processIds_;
+        std::vector<std::wstring> processNames_;
         std::vector<std::filesystem::path> explorerEntries_;
         std::filesystem::path currentDirectory_;
         Microsoft::UI::Xaml::Controls::ListView fileList_{ nullptr };
