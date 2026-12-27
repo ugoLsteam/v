@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <!-- Input directory, output directory, and project name are required command line args. If the user didn't specify them, assign them their defaults. -->
+        <MessageCallInputDirectory Condition="'$(MessageCallInputDirectory)' == ''">$(MSBuildProjectDirectory)</MessageCallInputDirectory>
+        <MessageCallOutputDirectory Condition="'$(MessageCallOutputDirectory)' == ''">$(IntermediateOutputPath)GeneratedFiles\</MessageCallOutputDirectory>
+        <MessageCallProjectName Condition="'$(MessageCallProjectName)' == ''">$(MSBuildProjectName)</MessageCallProjectName>
+
+        <!-- Check if the user specified any optional command line args so we can prepare them to be passed to MessageCallRunner.exe. -->
+        <MessageCallCppPch Condition="'$(MessageCallCppPch)' != ''">/CppPch:$(MessageCallCppPch)</MessageCallCppPch>
+        <MessageCallExportNamespace Condition="'$(MessageCallExportNamespace)' != ''">/ExportNamespace:$(MessageCallExportNamespace)</MessageCallExportNamespace>
+
+        <CleanDependsOn>$(CleanDependsOn);MessageCallClean</CleanDependsOn>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <!-- All files with the .messagecall extension in the input directory are used as input to MessageCall. -->
+        <MessageCallFiles Include="$(MessageCallInputDirectory)\*.messagecall"/>
+    </ItemGroup>
+
+    <!-- Add MessageCallOutputDirectory to the list of directories that are searched for #include'd files. -->
+    <ItemDefinitionGroup>
+        <ClCompile>
+            <AdditionalIncludeDirectories>%(AdditionalIncludeDirectories);$(MessageCallOutputDirectory)</AdditionalIncludeDirectories>
+        </ClCompile>
+    </ItemDefinitionGroup>
+
+    <!--
+      Target that runs MessageCallRunner.exe. It must run before ClCompile because it has to generate
+      the MessageCall header files before it can compile the project. If there aren't any .messagecall
+      files in the project, assume that the user isn't using MessageCall and don't run the target.
+    -->
+
+  	<Target Name="MessageCall" BeforeTargets="ClCompile" Condition="'@(MessageCallFiles)' != ''">
+        <PropertyGroup>
+            <MessageCallInputOutputArgs>/Files:@(MessageCallFiles, ' /Files:') /OutDirectory:$(MessageCallOutputDirectory) /ProjectName:$(MessageCallProjectName)</MessageCallInputOutputArgs>
+            <MessageCallCommandLineArgs>$(MessageCallInputOutputArgs) $(MessageCallCppPch) $(MessageCallExportNamespace)</MessageCallCommandLineArgs>
+        </PropertyGroup>
+
+        <Message Text="MessageCallRunner.exe $(MessageCallCommandLineArgs)"/>
+        <Exec Command="$(MSBuildThisFileDirectory)..\..\tools\MessageCall\MessageCallRunner.exe $(MessageCallCommandLineArgs)" />
+    </Target>
+
+    <!-- Target that runs when the project is cleaned. It removes all the generated MessageCall files in the output directory. -->
+    <Target Name="MessageCallClean">
+        <ItemGroup>
+            <!-- Gather the generated files to be deleted. These files end with '_Receive.g.h', '_Send.g.h', '.g.h', and '.g.cpp'. -->
+            <MessageCallHeadersToDelete	Include="$(MessageCallOutputDirectory)\$(MessageCallProjectName)*.g.*"/>
+        </ItemGroup>
+
+        <!-- Delete the generated files. -->
+        <Delete Condition="'@(MessageCallHeadersToDelete)' != ''" Files="@(MessageCallHeadersToDelete)">
+            <Output TaskParameter="DeletedFiles" ItemName="DeletedMessageCallList"/>
+        </Delete>
+    </Target>
+</Project>

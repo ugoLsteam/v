@@ -1,0 +1,2 @@
+﻿  AMOLED_Text.cpp
+C:\Users\User\source\repos\AMOLED_Text\AMOLED_Text\AMOLED_Text.cpp(10,1): error C1010: непредвиденный конец файла во время поиска предкомпилированного заголовка. Возможно, вы забыли добавить директиву "#include "pch.h"" в источник.

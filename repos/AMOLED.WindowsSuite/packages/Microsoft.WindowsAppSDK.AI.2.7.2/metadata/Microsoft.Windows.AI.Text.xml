@@ -1,0 +1,435 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) Microsoft Corporation. All rights reserved. -->
+<doc>
+  <assembly>
+    <name>Microsoft.Windows.AI.Text</name>
+  </assembly>
+  <members>
+    <member name="T:Microsoft.Windows.AI.Text.LanguageModelResponseStatus">
+      <summary>Represents the status of a language model request.</summary>
+    </member>
+    <member name="F:Microsoft.Windows.AI.Text.LanguageModelResponseStatus.Complete">
+      <summary>The request completed successfully.</summary>
+    </member>
+    <member name="F:Microsoft.Windows.AI.Text.LanguageModelResponseStatus.InProgress">
+      <summary>The request is still in progress.</summary>
+    </member>
+    <member name="F:Microsoft.Windows.AI.Text.LanguageModelResponseStatus.BlockedByPolicy">
+      <summary>The request was blocked by policy.</summary>
+    </member>
+    <member name="F:Microsoft.Windows.AI.Text.LanguageModelResponseStatus.PromptLargerThanContext">
+      <summary>The prompt is larger than the supported context window.</summary>
+    </member>
+    <member name="F:Microsoft.Windows.AI.Text.LanguageModelResponseStatus.PromptBlockedByContentModeration">
+      <summary>The prompt was blocked by content moderation.</summary>
+    </member>
+    <member name="F:Microsoft.Windows.AI.Text.LanguageModelResponseStatus.ResponseBlockedByContentModeration">
+      <summary>The generated response was blocked by content moderation.</summary>
+    </member>
+    <member name="F:Microsoft.Windows.AI.Text.LanguageModelResponseStatus.Error">
+      <summary>An error occurred while processing the request.</summary>
+    </member>
+    <member name="F:Microsoft.Windows.AI.Text.LanguageModelResponseStatus.IncompatibleLowRankAdapter">
+      <summary>The provided low-rank adapter is not compatible with the model.</summary>
+    </member>
+    <member name="F:Microsoft.Windows.AI.Text.LanguageModelResponseStatus.UnsupportedLanguage">
+      <summary>The input language is not in the set of languages supported by the language model.</summary>
+    </member>
+    <member name="F:Microsoft.Windows.AI.Text.LanguageModelResponseStatus.LanguageMismatch">
+      <summary>The input and output languages do not match.</summary>
+    </member>
+    <member name="F:Microsoft.Windows.AI.Text.LanguageModelResponseStatus.InsufficientVideoRam">
+      <summary>Prompt processing was blocked due to insufficient video RAM.</summary>
+    </member>
+    <member name="F:Microsoft.Windows.AI.Text.LanguageModelResponseStatus.BlockedByGameMode">
+      <summary>Prompt processing was blocked due to active game mode.</summary>
+    </member>
+    <member name="T:Microsoft.Windows.AI.Text.LanguageModelResponseResult">
+      <summary>Contains the result of a language model response request.</summary>
+    </member>
+    <member name="P:Microsoft.Windows.AI.Text.LanguageModelResponseResult.Text">
+      <summary>Gets the generated text.</summary>
+    </member>
+    <member name="P:Microsoft.Windows.AI.Text.LanguageModelResponseResult.Status">
+      <summary>Gets the status of the response request.</summary>
+    </member>
+    <member name="P:Microsoft.Windows.AI.Text.LanguageModelResponseResult.ExtendedError">
+      <summary>Gets extended error information for the request, when available.</summary>
+    </member>
+    <member name="T:Microsoft.Windows.AI.Text.GenerateStructuredJsonResponseStatus">
+      <summary>Represents the status of a structured JSON response request.</summary>
+    </member>
+    <member name="F:Microsoft.Windows.AI.Text.GenerateStructuredJsonResponseStatus.Complete">
+      <summary>The request completed successfully with valid JSON output.</summary>
+    </member>
+    <member name="F:Microsoft.Windows.AI.Text.GenerateStructuredJsonResponseStatus.InProgress">
+      <summary>The request is still in progress.</summary>
+    </member>
+    <member name="F:Microsoft.Windows.AI.Text.GenerateStructuredJsonResponseStatus.BlockedByPolicy">
+      <summary>The request was blocked by policy.</summary>
+    </member>
+    <member name="F:Microsoft.Windows.AI.Text.GenerateStructuredJsonResponseStatus.PromptLargerThanContext">
+      <summary>The prompt is larger than the supported context window.</summary>
+    </member>
+    <member name="F:Microsoft.Windows.AI.Text.GenerateStructuredJsonResponseStatus.PromptBlockedByContentModeration">
+      <summary>The prompt was blocked by content moderation.</summary>
+    </member>
+    <member name="F:Microsoft.Windows.AI.Text.GenerateStructuredJsonResponseStatus.ResponseBlockedByContentModeration">
+      <summary>The generated response was blocked by content moderation.</summary>
+    </member>
+    <member name="F:Microsoft.Windows.AI.Text.GenerateStructuredJsonResponseStatus.Error">
+      <summary>An error occurred while processing the request.</summary>
+    </member>
+    <member name="F:Microsoft.Windows.AI.Text.GenerateStructuredJsonResponseStatus.CompleteWithInvalidStructure">
+      <summary>The model completed but the output does not conform to the provided JSON Schema.</summary>
+    </member>
+    <member name="T:Microsoft.Windows.AI.Text.GenerateStructuredJsonResponseResult">
+      <summary>Contains the result of a structured JSON response request.</summary>
+    </member>
+    <member name="P:Microsoft.Windows.AI.Text.GenerateStructuredJsonResponseResult.Text">
+      <summary>Gets the generated JSON text.</summary>
+    </member>
+    <member name="P:Microsoft.Windows.AI.Text.GenerateStructuredJsonResponseResult.Status">
+      <summary>Gets the status of the structured JSON response request.</summary>
+    </member>
+    <member name="P:Microsoft.Windows.AI.Text.GenerateStructuredJsonResponseResult.ExtendedError">
+      <summary>Gets extended error information for the request, when available.</summary>
+    </member>
+    <member name="T:Microsoft.Windows.AI.Text.LanguageModelEmbeddingVectorResult">
+      <summary>Contains embedding vectors produced by a language model request.</summary>
+    </member>
+    <member name="P:Microsoft.Windows.AI.Text.LanguageModelEmbeddingVectorResult.EmbeddingVectors">
+      <summary>Gets the generated embedding vectors.</summary>
+    </member>
+    <member name="P:Microsoft.Windows.AI.Text.LanguageModelEmbeddingVectorResult.Status">
+      <summary>Gets the status of the embedding request.</summary>
+    </member>
+    <member name="P:Microsoft.Windows.AI.Text.LanguageModelEmbeddingVectorResult.ExtendedError">
+      <summary>Gets extended error information for the request, when available.</summary>
+    </member>
+    <member name="T:Microsoft.Windows.AI.Text.LanguageModelLowRankAdapterResult">
+      <summary>Contains the result of loading a low-rank adapter.</summary>
+    </member>
+    <member name="P:Microsoft.Windows.AI.Text.LanguageModelLowRankAdapterResult.LowRankAdapter">
+      <summary>Gets the loaded low-rank adapter, or null if loading failed. Check this property first to determine whether the adapter loaded and is usable, even if Status is unfamiliar. Do not infer success from ExtendedError.</summary>
+    </member>
+    <member name="P:Microsoft.Windows.AI.Text.LanguageModelLowRankAdapterResult.ExtendedError">
+      <summary>Gets the failure HRESULT when Status is Error. Otherwise, S_OK. In C#, this is an Exception, or null for S_OK. Use HResult to get the error code. Incompatible returns S_OK; callers that do not read Status do not receive the previous incompatibility HRESULT detail. Internal telemetry retains the original HRESULT.</summary>
+    </member>
+    <member name="P:Microsoft.Windows.AI.Text.LanguageModelLowRankAdapterResult.Status">
+      <summary>Gets how well the low-rank adapter matches the installed language model.</summary>
+    </member>
+    <member name="T:Microsoft.Windows.AI.Text.LanguageModelLowRankAdapterStatus">
+      <summary>How well a low-rank adapter matches the installed language model. New values might be added. If LowRankAdapter isn't null, the adapter loaded and you can use it.</summary>
+    </member>
+    <member name="F:Microsoft.Windows.AI.Text.LanguageModelLowRankAdapterStatus.Compatible">
+      <summary>The adapter loaded, and its version declaration matches under either format's rules.</summary>
+    </member>
+    <member name="F:Microsoft.Windows.AI.Text.LanguageModelLowRankAdapterStatus.RevalidationRecommended">
+      <summary>The adapter loaded, but the installed major is declared and its minor is not. For Version-key, one version is declared with the same major and a different minor.</summary>
+    </member>
+    <member name="F:Microsoft.Windows.AI.Text.LanguageModelLowRankAdapterStatus.Incompatible">
+      <summary>The adapter did not load. Malformed metadata, an unsupported format or version, or a model identity mismatch can cause this status. ExtendedError is S_OK; inspect the artifact before deciding whether to re-export, replace, or retrain it.</summary>
+    </member>
+    <member name="F:Microsoft.Windows.AI.Text.LanguageModelLowRankAdapterStatus.Error">
+      <summary>The adapter didn't load for another reason, for example a relative path, an unreadable file, or a model that doesn't support adapters. See ExtendedError.</summary>
+    </member>
+    <member name="T:Microsoft.Windows.AI.Text.LanguageModelOptions">
+      <summary>Specifies options that control language model generation behavior.</summary>
+    </member>
+    <member name="M:Microsoft.Windows.AI.Text.LanguageModelOptions.#ctor">
+      <summary>Initializes a new instance of the <c>LanguageModelOptions</c> class.</summary>
+    </member>
+    <member name="P:Microsoft.Windows.AI.Text.LanguageModelOptions.Temperature">
+      <summary>Gets or sets the sampling temperature.</summary>
+    </member>
+    <member name="P:Microsoft.Windows.AI.Text.LanguageModelOptions.TopP">
+      <summary>Gets or sets the nucleus sampling threshold.</summary>
+    </member>
+    <member name="P:Microsoft.Windows.AI.Text.LanguageModelOptions.TopK">
+      <summary>Gets or sets the top-k sampling limit.</summary>
+    </member>
+    <member name="P:Microsoft.Windows.AI.Text.LanguageModelOptions.ContentFilterOptions">
+      <summary>Gets or sets the content filtering options for the request.</summary>
+    </member>
+    <member name="P:Microsoft.Windows.AI.Text.LanguageModelOptions.LowRankAdapter">
+      <summary>Gets or sets the low-rank adapter to apply to the model.</summary>
+    </member>
+    <member name="T:Microsoft.Windows.AI.Text.LanguageModelLowRankAdapter">
+      <summary>Represents a low-rank adapter that can be attached to a language model.</summary>
+    </member>
+    <member name="M:Microsoft.Windows.AI.Text.LanguageModelLowRankAdapter.CreateFromPath(System.String)">
+      <summary>Loads a low-rank adapter from a file path.</summary>
+      <param name="filePath">The path to the adapter file.</param>
+      <returns>A result object that contains the loaded adapter or error information.</returns>
+    </member>
+    <member name="T:Microsoft.Windows.AI.Text.LanguageModelContext">
+      <summary>Represents contextual state that can be reused across language model requests.</summary>
+    </member>
+    <member name="T:Microsoft.Windows.AI.Text.LanguageModel">
+      <summary>Provides text generation and embedding operations backed by a language model.</summary>
+    </member>
+    <member name="P:Microsoft.Windows.AI.Text.LanguageModel.ModelName">
+      <summary>Gets the name of the model family, for example "Phi" or "Muffin". Use it with ModelVersion to help pick an adapter. This is not the canonical name checked against base_model_name.</summary>
+      <remarks>Returns an empty string when the model name is unavailable.</remarks>
+    </member>
+    <member name="P:Microsoft.Windows.AI.Text.LanguageModel.ModelVersion">
+      <summary>Gets the model-artifact version string. By convention, this is major.minor.patch, but the getter does not enforce the format.</summary>
+      <remarks>Returns an empty string when the model version is unavailable.</remarks>
+    </member>
+    <member name="M:Microsoft.Windows.AI.Text.LanguageModel.GetReadyState">
+      <summary>Gets the current readiness state for the language model feature.</summary>
+      <returns>The readiness state for the feature.</returns>
+    </member>
+    <member name="M:Microsoft.Windows.AI.Text.LanguageModel.EnsureReadyAsync">
+      <summary>Ensures that the language model feature is installed and ready to use.</summary>
+      <returns>An asynchronous operation that reports readiness progress and result information.</returns>
+    </member>
+    <member name="M:Microsoft.Windows.AI.Text.LanguageModel.CreateAsync">
+      <summary>Creates a <c>LanguageModel</c>.</summary>
+      <returns>An asynchronous operation that returns the created model.</returns>
+    </member>
+    <member name="M:Microsoft.Windows.AI.Text.LanguageModel.GenerateResponseAsync(System.String)">
+      <summary>Generates a response for a prompt using default options.</summary>
+      <param name="prompt">The input prompt.</param>
+      <returns>An asynchronous operation that produces a language model response.</returns>
+    </member>
+    <member name="M:Microsoft.Windows.AI.Text.LanguageModel.GenerateResponseAsync(System.String,Microsoft.Windows.AI.Text.LanguageModelOptions)">
+      <summary>Generates a response for a prompt using the specified options.</summary>
+      <param name="prompt">The input prompt.</param>
+      <param name="options">The generation options.</param>
+      <returns>An asynchronous operation that produces a language model response.</returns>
+    </member>
+    <member name="M:Microsoft.Windows.AI.Text.LanguageModel.GenerateResponseAsync(Microsoft.Windows.AI.Text.LanguageModelContext,System.String,Microsoft.Windows.AI.Text.LanguageModelOptions)">
+      <summary>Generates a response for a prompt using an existing context.</summary>
+      <param name="context">The context to update and use for generation.</param>
+      <param name="prompt">The input prompt.</param>
+      <param name="options">The generation options.</param>
+      <returns>An asynchronous operation that produces a language model response.</returns>
+    </member>
+    <member name="M:Microsoft.Windows.AI.Text.LanguageModel.GenerateResponseFromEmbeddingsAsync(Windows.Foundation.Collections.IIterable{Microsoft.Windows.AI.Foundation.EmbeddingVector})">
+      <summary>Generates a response from prompt embeddings using default options.</summary>
+      <param name="promptEmbedding">The embeddings that represent the prompt.</param>
+      <returns>An asynchronous operation that produces a language model response.</returns>
+    </member>
+    <member name="M:Microsoft.Windows.AI.Text.LanguageModel.GenerateResponseFromEmbeddingsAsync(Windows.Foundation.Collections.IIterable{Microsoft.Windows.AI.Foundation.EmbeddingVector},Microsoft.Windows.AI.Text.LanguageModelOptions)">
+      <summary>Generates a response from prompt embeddings using the specified options.</summary>
+      <param name="promptEmbedding">The embeddings that represent the prompt.</param>
+      <param name="options">The generation options.</param>
+      <returns>An asynchronous operation that produces a language model response.</returns>
+    </member>
+    <member name="M:Microsoft.Windows.AI.Text.LanguageModel.GenerateResponseFromEmbeddingsAsync(Microsoft.Windows.AI.Text.LanguageModelContext,Windows.Foundation.Collections.IIterable{Microsoft.Windows.AI.Foundation.EmbeddingVector},Microsoft.Windows.AI.Text.LanguageModelOptions)">
+      <summary>Generates a response from prompt embeddings using an existing context.</summary>
+      <param name="context">The context to update and use for generation.</param>
+      <param name="promptEmbedding">The embeddings that represent the prompt.</param>
+      <param name="options">The generation options.</param>
+      <returns>An asynchronous operation that produces a language model response.</returns>
+    </member>
+    <member name="M:Microsoft.Windows.AI.Text.LanguageModel.GenerateEmbeddingVectors(System.String)">
+      <summary>Generates embedding vectors for a prompt.</summary>
+      <param name="prompt">The input prompt.</param>
+      <returns>A result object that contains the generated embedding vectors.</returns>
+    </member>
+    <member name="M:Microsoft.Windows.AI.Text.LanguageModel.GenerateEmbeddingVectors(System.String,Microsoft.Windows.AI.ContentSafety.ContentFilterOptions)">
+      <summary>Generates embedding vectors for a prompt using the specified content filtering options.</summary>
+      <param name="prompt">The input prompt.</param>
+      <param name="contentFilterOptions">The content filtering options to apply.</param>
+      <returns>A result object that contains the generated embedding vectors.</returns>
+    </member>
+    <member name="M:Microsoft.Windows.AI.Text.LanguageModel.GenerateStructuredJsonResponseAsync(System.String,System.String)">
+      <summary>Generates a response constrained to conform to the provided JSON Schema.</summary>
+      <param name="prompt">The input prompt.</param>
+      <param name="jsonSchema">A JSON Schema that the output must conform to.</param>
+      <returns>An asynchronous operation that produces a structured JSON response result, with progress reporting the cumulative output.</returns>
+    </member>
+    <member name="M:Microsoft.Windows.AI.Text.LanguageModel.GenerateStructuredJsonResponseAsync(System.String,System.String,Microsoft.Windows.AI.Text.LanguageModelOptions)">
+      <summary>Generates a response constrained to conform to the provided JSON Schema, using the specified options.</summary>
+      <param name="prompt">The input prompt.</param>
+      <param name="jsonSchema">A JSON Schema that the output must conform to.</param>
+      <param name="options">The generation options.</param>
+      <returns>An asynchronous operation that produces a structured JSON response result, with progress reporting the cumulative output.</returns>
+    </member>
+    <member name="M:Microsoft.Windows.AI.Text.LanguageModel.GetUsablePromptLength(System.String)">
+      <summary>Gets the usable prompt length for the supplied text.</summary>
+      <param name="prompt">The prompt to evaluate.</param>
+      <returns>The usable prompt length for the model context window.</returns>
+    </member>
+    <member name="M:Microsoft.Windows.AI.Text.LanguageModel.GetUsablePromptLength(Microsoft.Windows.AI.Text.LanguageModelContext,System.String)">
+      <summary>Gets the usable prompt length for the supplied text when combined with an existing context.</summary>
+      <param name="context">The context to consider.</param>
+      <param name="prompt">The prompt to evaluate.</param>
+      <returns>The usable prompt length for the model context window.</returns>
+    </member>
+    <member name="M:Microsoft.Windows.AI.Text.LanguageModel.GetVectorSpaceId">
+      <summary>Gets the vector space identifier used by the model for embeddings.</summary>
+      <returns>The vector space identifier.</returns>
+    </member>
+    <member name="M:Microsoft.Windows.AI.Text.LanguageModel.CreateContext">
+      <summary>Creates an empty language model context.</summary>
+      <returns>A new <c>LanguageModelContext</c>.</returns>
+    </member>
+    <member name="M:Microsoft.Windows.AI.Text.LanguageModel.CreateContext(System.String)">
+      <summary>Creates a language model context initialized with a system prompt.</summary>
+      <param name="systemPrompt">The system prompt to include in the context.</param>
+      <returns>A new <c>LanguageModelContext</c>.</returns>
+    </member>
+    <member name="M:Microsoft.Windows.AI.Text.LanguageModel.CreateContext(System.String,Microsoft.Windows.AI.ContentSafety.ContentFilterOptions)">
+      <summary>Creates a language model context initialized with a system prompt and content filtering options.</summary>
+      <param name="systemPrompt">The system prompt to include in the context.</param>
+      <param name="contentFilterOptions">The content filtering options to apply.</param>
+      <returns>A new <c>LanguageModelContext</c>.</returns>
+    </member>
+    <member name="T:Microsoft.Windows.AI.Text.InputKind">
+      <summary>Specifies the kind of conversational input being summarized.</summary>
+    </member>
+    <member name="F:Microsoft.Windows.AI.Text.InputKind.GeneralConversation">
+      <summary>Represents a general conversation.</summary>
+    </member>
+    <member name="F:Microsoft.Windows.AI.Text.InputKind.Email">
+      <summary>Represents an email thread.</summary>
+    </member>
+    <member name="T:Microsoft.Windows.AI.Text.ConversationSummaryOptions">
+      <summary>Specifies options for conversation summarization.</summary>
+    </member>
+    <member name="M:Microsoft.Windows.AI.Text.ConversationSummaryOptions.#ctor">
+      <summary>Initializes a new instance of the <c>ConversationSummaryOptions</c> class.</summary>
+    </member>
+    <member name="P:Microsoft.Windows.AI.Text.ConversationSummaryOptions.InputKind">
+      <summary>Gets or sets the type of conversation being summarized.</summary>
+    </member>
+    <member name="P:Microsoft.Windows.AI.Text.ConversationSummaryOptions.IncludeMessageCitations">
+      <summary>Gets or sets whether message citations are included in the summary.</summary>
+    </member>
+    <member name="P:Microsoft.Windows.AI.Text.ConversationSummaryOptions.IncludeParticipantAttribution">
+      <summary>Gets or sets whether participant attribution is included in the summary.</summary>
+    </member>
+    <member name="P:Microsoft.Windows.AI.Text.ConversationSummaryOptions.MaxKeyPoints">
+      <summary>Gets or sets the maximum number of key points to include.</summary>
+    </member>
+    <member name="P:Microsoft.Windows.AI.Text.ConversationSummaryOptions.Language">
+      <summary>Gets or sets the target language for the summary.</summary>
+    </member>
+    <member name="T:Microsoft.Windows.AI.Text.ConversationItem">
+      <summary>Represents a single message in a conversation.</summary>
+    </member>
+    <member name="M:Microsoft.Windows.AI.Text.ConversationItem.#ctor">
+      <summary>Initializes a new instance of the <c>ConversationItem</c> class.</summary>
+    </member>
+    <member name="P:Microsoft.Windows.AI.Text.ConversationItem.Participant">
+      <summary>Gets or sets the participant identifier for the message.</summary>
+    </member>
+    <member name="P:Microsoft.Windows.AI.Text.ConversationItem.Message">
+      <summary>Gets or sets the message text.</summary>
+    </member>
+    <member name="T:Microsoft.Windows.AI.Text.TextSummarizer">
+      <summary>Provides summarization helpers built on a language model.</summary>
+    </member>
+    <member name="M:Microsoft.Windows.AI.Text.TextSummarizer.#ctor(Microsoft.Windows.AI.Text.LanguageModel)">
+      <summary>Initializes a new instance of the <c>TextSummarizer</c> class.</summary>
+      <param name="languageModel">The language model to use for summarization.</param>
+    </member>
+    <member name="M:Microsoft.Windows.AI.Text.TextSummarizer.SummarizeAsync(System.String)">
+      <summary>Generates a summary for the provided text.</summary>
+      <param name="text">The text to summarize.</param>
+      <returns>An asynchronous operation that produces a summary.</returns>
+    </member>
+    <member name="M:Microsoft.Windows.AI.Text.TextSummarizer.SummarizeParagraphAsync(System.String)">
+      <summary>Generates a paragraph-style summary for the provided text.</summary>
+      <param name="text">The text to summarize.</param>
+      <returns>An asynchronous operation that produces a summary.</returns>
+    </member>
+    <member name="M:Microsoft.Windows.AI.Text.TextSummarizer.SummarizeConversationAsync(Windows.Foundation.Collections.IVectorView{Microsoft.Windows.AI.Text.ConversationItem},Microsoft.Windows.AI.Text.ConversationSummaryOptions)">
+      <summary>Generates a summary for a conversation.</summary>
+      <param name="messages">The conversation messages to summarize.</param>
+      <param name="options">The summarization options.</param>
+      <returns>An asynchronous operation that produces a summary.</returns>
+    </member>
+    <member name="M:Microsoft.Windows.AI.Text.TextSummarizer.IsPromptLargerThanContext(Microsoft.Windows.AI.Text.ConversationItem[],Microsoft.Windows.AI.Text.ConversationSummaryOptions,System.UInt64@)">
+      <summary>Determines whether the summarized conversation would exceed the model context window.</summary>
+      <param name="messages">The conversation messages to evaluate.</param>
+      <param name="options">The summarization options.</param>
+      <param name="cutoffPosition">Receives the cutoff position at which the prompt would exceed the context window.</param>
+      <returns><see langword="true"/> if the prompt is too large; otherwise, <see langword="false"/>.</returns>
+    </member>
+    <member name="M:Microsoft.Windows.AI.Text.TextSummarizer.IsPromptLargerThanContext(System.String,System.UInt64@)">
+      <summary>Determines whether the provided text would exceed the model context window.</summary>
+      <param name="text">The text to evaluate.</param>
+      <param name="cutoffPosition">Receives the cutoff position at which the prompt would exceed the context window.</param>
+      <returns><see langword="true"/> if the prompt is too large; otherwise, <see langword="false"/>.</returns>
+    </member>
+    <member name="T:Microsoft.Windows.AI.Text.TextRewriteTone">
+      <summary>Specifies the tone to apply when rewriting text.</summary>
+    </member>
+    <member name="F:Microsoft.Windows.AI.Text.TextRewriteTone.Default">
+      <summary>Uses the default rewrite tone.</summary>
+    </member>
+    <member name="F:Microsoft.Windows.AI.Text.TextRewriteTone.General">
+      <summary>Uses a general-purpose rewrite tone.</summary>
+    </member>
+    <member name="F:Microsoft.Windows.AI.Text.TextRewriteTone.Casual">
+      <summary>Uses a casual rewrite tone.</summary>
+    </member>
+    <member name="F:Microsoft.Windows.AI.Text.TextRewriteTone.Concise">
+      <summary>Uses a concise rewrite tone.</summary>
+    </member>
+    <member name="F:Microsoft.Windows.AI.Text.TextRewriteTone.Formal">
+      <summary>Uses a formal rewrite tone.</summary>
+    </member>
+    <member name="T:Microsoft.Windows.AI.Text.TextRewriter">
+      <summary>Rewrites text using a language model.</summary>
+    </member>
+    <member name="M:Microsoft.Windows.AI.Text.TextRewriter.#ctor(Microsoft.Windows.AI.Text.LanguageModel)">
+      <summary>Initializes a new instance of the <c>TextRewriter</c> class.</summary>
+      <param name="languageModel">The language model to use for rewriting.</param>
+    </member>
+    <member name="M:Microsoft.Windows.AI.Text.TextRewriter.RewriteAsync(System.String)">
+      <summary>Rewrites text using the default tone.</summary>
+      <param name="text">The text to rewrite.</param>
+      <returns>An asynchronous operation that produces rewritten text.</returns>
+    </member>
+    <member name="M:Microsoft.Windows.AI.Text.TextRewriter.RewriteAsync(System.String,Microsoft.Windows.AI.Text.TextRewriteTone)">
+      <summary>Rewrites text using the specified tone.</summary>
+      <param name="text">The text to rewrite.</param>
+      <param name="tone">The rewrite tone to apply.</param>
+      <returns>An asynchronous operation that produces rewritten text.</returns>
+    </member>
+    <member name="M:Microsoft.Windows.AI.Text.TextRewriter.RewriteCustomAsync(System.String,System.String)">
+      <summary>Rewrites text using a caller-provided tone description.</summary>
+      <param name="text">The text to rewrite.</param>
+      <param name="customTone">The custom tone description to apply.</param>
+      <returns>An asynchronous operation that produces rewritten text.</returns>
+    </member>
+    <member name="T:Microsoft.Windows.AI.Text.TextToTableRow">
+      <summary>Represents a row produced by text-to-table conversion.</summary>
+    </member>
+    <member name="M:Microsoft.Windows.AI.Text.TextToTableRow.GetColumns">
+      <summary>Gets the column values for the row.</summary>
+      <returns>The column values for the row.</returns>
+    </member>
+    <member name="T:Microsoft.Windows.AI.Text.TextToTableResponseResult">
+      <summary>Contains the result of a text-to-table conversion request.</summary>
+    </member>
+    <member name="M:Microsoft.Windows.AI.Text.TextToTableResponseResult.GetRows">
+      <summary>Gets the rows produced by the conversion.</summary>
+      <returns>The converted table rows.</returns>
+    </member>
+    <member name="P:Microsoft.Windows.AI.Text.TextToTableResponseResult.Status">
+      <summary>Gets the status of the conversion request.</summary>
+    </member>
+    <member name="P:Microsoft.Windows.AI.Text.TextToTableResponseResult.ExtendedError">
+      <summary>Gets extended error information for the request, when available.</summary>
+    </member>
+    <member name="T:Microsoft.Windows.AI.Text.TextToTableConverter">
+      <summary>Converts free-form text into table rows using a language model.</summary>
+    </member>
+    <member name="M:Microsoft.Windows.AI.Text.TextToTableConverter.#ctor(Microsoft.Windows.AI.Text.LanguageModel)">
+      <summary>Initializes a new instance of the <c>TextToTableConverter</c> class.</summary>
+      <param name="languageModel">The language model to use for conversion.</param>
+    </member>
+    <member name="M:Microsoft.Windows.AI.Text.TextToTableConverter.ConvertAsync(System.String)">
+      <summary>Converts text into a table structure.</summary>
+      <param name="text">The text to convert.</param>
+      <returns>An asynchronous operation that produces a text-to-table response.</returns>
+    </member>
+  </members>
+</doc>

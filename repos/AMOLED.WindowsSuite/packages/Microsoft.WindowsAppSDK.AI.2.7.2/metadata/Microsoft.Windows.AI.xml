@@ -1,0 +1,77 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) Microsoft Corporation. All rights reserved. -->
+<doc>
+  <assembly>
+    <name>Microsoft.Windows.AI</name>
+  </assembly>
+  <members>
+    <member name="T:Microsoft.Windows.AI.AIFeatureReadyState">
+      <summary>Represents the current readiness state of an AI feature.</summary>
+    </member>
+    <member name="F:Microsoft.Windows.AI.AIFeatureReadyState.Ready">
+      <summary>The feature is ready to use.</summary>
+    </member>
+    <member name="F:Microsoft.Windows.AI.AIFeatureReadyState.NotReady">
+      <summary>The feature is not ready yet but may be made ready.</summary>
+    </member>
+    <member name="F:Microsoft.Windows.AI.AIFeatureReadyState.NotSupportedOnCurrentSystem">
+      <summary>The feature is not supported on the current system.</summary>
+    </member>
+    <member name="F:Microsoft.Windows.AI.AIFeatureReadyState.DisabledByUser">
+      <summary>The feature has been disabled and cannot be used.</summary>
+    </member>
+    <member name="F:Microsoft.Windows.AI.AIFeatureReadyState.CapabilityMissing">
+      <summary>A required capability is missing on the current device.</summary>
+    </member>
+    <member name="F:Microsoft.Windows.AI.AIFeatureReadyState.NotCompatibleWithSystemHardware">
+      <summary>The system hardware does not meet the feature requirements.</summary>
+    </member>
+    <member name="F:Microsoft.Windows.AI.AIFeatureReadyState.OSUpdateNeeded">
+      <summary>A newer operating system version is required.</summary>
+    </member>
+    <member name="T:Microsoft.Windows.AI.AIFeatureReadyResultState">
+      <summary>Represents the outcome state of a feature readiness operation.</summary>
+    </member>
+    <member name="F:Microsoft.Windows.AI.AIFeatureReadyResultState.InProgress">
+      <summary>The readiness operation is still in progress.</summary>
+    </member>
+    <member name="F:Microsoft.Windows.AI.AIFeatureReadyResultState.Success">
+      <summary>The readiness operation completed successfully.</summary>
+    </member>
+    <member name="F:Microsoft.Windows.AI.AIFeatureReadyResultState.Failure">
+      <summary>The readiness operation failed.</summary>
+    </member>
+    <member name="T:Microsoft.Windows.AI.AIFeatureReadyResult">
+      <summary>Contains status and error details for an AI feature readiness operation.</summary>
+    </member>
+    <member name="P:Microsoft.Windows.AI.AIFeatureReadyResult.Error">
+      <summary>Gets the primary error code for the operation.</summary>
+    </member>
+    <member name="P:Microsoft.Windows.AI.AIFeatureReadyResult.ErrorDisplayText">
+      <summary>Gets a user-displayable description of the error.</summary>
+    </member>
+    <member name="P:Microsoft.Windows.AI.AIFeatureReadyResult.ExtendedError">
+      <summary>Gets extended error information for the operation, when available.</summary>
+    </member>
+    <member name="P:Microsoft.Windows.AI.AIFeatureReadyResult.Status">
+      <summary>Gets the current or final state of the readiness operation.</summary>
+    </member>
+    <member name="P:Microsoft.Windows.AI.AIFeatureReadyResult.PackageInstallationFailed">
+      <summary>Gets a value indicating whether package installation failed during setup.</summary>
+    </member>
+    <member name="T:Microsoft.Windows.AI.AICapabilityCategory">
+      <summary>Identifies an AI capability that can be queried on the current device.</summary>
+    </member>
+    <member name="F:Microsoft.Windows.AI.AICapabilityCategory.CopilotPlusPC">
+      <summary>Indicates whether the device meets the Copilot+ PC capability requirements.</summary>
+    </member>
+    <member name="T:Microsoft.Windows.AI.AICapabilities">
+      <summary>Provides methods for querying AI capabilities on the current device.</summary>
+    </member>
+    <member name="M:Microsoft.Windows.AI.AICapabilities.HasAICapability(Microsoft.Windows.AI.AICapabilityCategory)">
+      <summary>Determines whether the current device has the specified AI capability.</summary>
+      <param name="category">The capability category to check.</param>
+      <returns><see langword="true"/> if the capability is available; otherwise, <see langword="false"/>.</returns>
+    </member>
+  </members>
+</doc>

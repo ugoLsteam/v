@@ -1,0 +1,62 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<WindowsAppSDK>
+    <!-- Release information -->
+    <Release>
+        <Major>2</Major>
+        <Minor>7</Minor>
+        <Patch>2</Patch>
+        <MajorMinor>
+            <UInt32>131079</UInt32>
+            <HexUInt32>0x00020007</HexUInt32>
+        </MajorMinor>
+
+        <Channel>stable</Channel>
+
+        <Tag></Tag>
+        <ShortTag></ShortTag>
+
+        <Formatted>
+            <Tag></Tag>
+            <ShortTag></ShortTag>
+        </Formatted>
+    </Release>
+
+    <!-- Runtime information -->
+    <Runtime>
+        <Identity>
+            <Publisher>CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US</Publisher>
+            <PublisherId>8wekyb3d8bbwe</PublisherId>
+        </Identity>
+        <Version>
+            <DotQuadNumber>2.7.2.0</DotQuadNumber>
+            <UInt16>562980018323456</UInt16>
+            <HexUInt16>0x0002000700020000</HexUInt16>
+            <String>2.7.2.0</String>
+        </Version>
+        <VersionSingleton>
+            <String>8002.7.2.0</String>
+        </VersionSingleton>
+        <Packages>
+            <Framework>
+                <PackageFamilyName>Microsoft.WindowsAppRuntime.2_8wekyb3d8bbwe</PackageFamilyName>
+            </Framework>
+            <Main>
+                <PackageFamilyName>MicrosoftCorporationII.WinAppRuntime.Main.2_8wekyb3d8bbwe</PackageFamilyName>
+            </Main>
+            <Singleton>
+                <PackageFamilyName>MicrosoftCorporationII.WinAppRuntime.Singleton_8wekyb3d8bbwe</PackageFamilyName>
+            </Singleton>
+            <DDLM>
+                <X86>
+                    <PackageFamilyName>Microsoft.WinAppRuntime.DDLM.2.7.2.0-x8_8wekyb3d8bbwe</PackageFamilyName>
+                </X86>
+                <X64>
+                    <PackageFamilyName>Microsoft.WinAppRuntime.DDLM.2.7.2.0-x6_8wekyb3d8bbwe</PackageFamilyName>
+                </X64>
+                <Arm64>
+                    <PackageFamilyName>Microsoft.WinAppRuntime.DDLM.2.7.2.0-a6_8wekyb3d8bbwe</PackageFamilyName>
+                </Arm64>
+            </DDLM>
+        </Packages>
+    </Runtime>
+</WindowsAppSDK>

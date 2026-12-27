@@ -1,0 +1,9 @@
+﻿  WindowsAppSDKMLDeploymentMode=Framework
+  App.xaml.cpp
+  DeploymentManagerAutoInitializer.cpp
+  WindowsAppRuntimeAutoInitializer.cpp
+  WindowsMLAutoInitializer.cpp
+  XamlMetaDataProvider.cpp
+  XamlTypeInfo.g.cpp
+     Создается библиотека C:\Users\User\source\repos\AMOLED.WindowsSuite\x64\Debug\AMOLED.WindowsSuite\AMOLED_WindowsSuite.lib и объект C:\Users\User\source\repos\AMOLED.WindowsSuite\x64\Debug\AMOLED.WindowsSuite\AMOLED_WindowsSuite.exp
+  AMOLED.WindowsSuite.vcxproj -> C:\Users\User\source\repos\AMOLED.WindowsSuite\x64\Debug\AMOLED.WindowsSuite\AMOLED_WindowsSuite.exe

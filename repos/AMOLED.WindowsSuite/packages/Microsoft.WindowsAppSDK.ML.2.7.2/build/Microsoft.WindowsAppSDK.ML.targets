@@ -1,0 +1,47 @@
+<!-- Copyright (c) Microsoft Corporation. All rights reserved. -->
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <!--
+    Managed deployment uses the standard NuGet runtimes/ directory for native DLL resolution.
+    NuGet automatically copies RID-appropriate DLLs from runtimes/win-{arch}/native/ to
+    the output directory, handling AnyCPU and RID-specific builds correctly.
+
+    When the WindowsAppSDK Runtime is present (Framework or Passthrough modes), suppress the
+    automatic NuGet native asset copy to avoid conflicts with the runtime's deployment mechanism.
+  -->
+
+  <!-- Suppress NuGet automatic native asset copy when Framework or Passthrough handles deployment.
+       SelfContained is NOT suppressed: NuGet auto-copy from runtimes/ deploys the DLLs.
+       Must run after ResolveLockFileCopyLocalFiles which populates ReferenceCopyLocalPaths.
+       Feature DLLs that the framework package does not carry are listed by the
+       Microsoft.Windows.AI.MachineLearning feature components as _WindowsMLAppLocalNativeAsset
+       items and stay app-local. -->
+  <Target Name="_SuppressWindowsMLNativeCopyLocal"
+          AfterTargets="ResolveLockFileCopyLocalFiles"
+          BeforeTargets="_CopyFilesMarkedCopyLocal"
+          Condition="('$(WindowsAppSDKSelfContained)' != 'true' and '$(MicrosoftWindowsAppSDKPackageDir)' != '') or
+                        '$(WindowsAppSDKMLPassthroughOnnxRuntime)' == 'true'">
+    <PropertyGroup>
+      <_WindowsMLAppLocalNativeAssets>;@(_WindowsMLAppLocalNativeAsset);</_WindowsMLAppLocalNativeAssets>
+      <_WindowsMLAppLocalNativeAssets>$(_WindowsMLAppLocalNativeAssets.ToLowerInvariant())</_WindowsMLAppLocalNativeAssets>
+    </PropertyGroup>
+    <ItemGroup>
+      <NativeCopyLocalItems Remove="@(NativeCopyLocalItems)"
+                            Condition="'%(NativeCopyLocalItems.NuGetPackageId)' == 'Microsoft.Windows.AI.MachineLearning' and
+                                       !$(_WindowsMLAppLocalNativeAssets.Contains($([System.String]::Copy(';%(NativeCopyLocalItems.Filename)%(NativeCopyLocalItems.Extension);').ToLowerInvariant())))" />
+      <ReferenceCopyLocalPaths Remove="@(ReferenceCopyLocalPaths)"
+                               Condition="'%(ReferenceCopyLocalPaths.NuGetPackageId)' == 'Microsoft.Windows.AI.MachineLearning' and '%(ReferenceCopyLocalPaths.AssetType)' == 'native' and
+                                          !$(_WindowsMLAppLocalNativeAssets.Contains($([System.String]::Copy(';%(ReferenceCopyLocalPaths.Filename)%(ReferenceCopyLocalPaths.Extension);').ToLowerInvariant())))" />
+    </ItemGroup>
+  </Target>
+
+  <Target Name="_ValidateWindowsAppSDKMLAIMLPackageVersion"
+          AfterTargets="ResolveLockFileCopyLocalFiles"
+          BeforeTargets="_SuppressWindowsMLNativeCopyLocal"
+          Condition="'$(MicrosoftWindowsAppSDKPackageDir)' != '' and '$(_WindowsAIMachineLearningPackageVersion)' != ''">
+    <PropertyGroup>
+      <_WindowsAppSDKMLResolvedAIMLPackageVersion>$(_WindowsAIMachineLearningPackageVersion)</_WindowsAppSDKMLResolvedAIMLPackageVersion>
+    </PropertyGroup>
+    <Error Condition="'$(_WindowsAppSDKMLResolvedAIMLPackageVersion)' != '$(_WindowsAppSDKMLExpectedAIMLPackageVersion)'"
+           Text="Microsoft.WindowsAppSDK.ML used with Microsoft.WindowsAppSDK.Runtime requires Microsoft.Windows.AI.MachineLearning version $(_WindowsAppSDKMLExpectedAIMLPackageVersion), but version $(_WindowsAppSDKMLResolvedAIMLPackageVersion) was resolved. Update the Microsoft.Windows.AI.MachineLearning package reference to version $(_WindowsAppSDKMLExpectedAIMLPackageVersion)." />
+  </Target>
+</Project>

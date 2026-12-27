@@ -1,0 +1,27 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) Microsoft Corporation. All rights reserved. -->
+<doc>
+  <assembly>
+    <name>Microsoft.Windows.AI.Foundation</name>
+  </assembly>
+  <members>
+    <member name="T:Microsoft.Windows.AI.Foundation.EmbeddingVector">
+      <summary>Represents an embedding and the vector space in which it was generated.</summary>
+    </member>
+    <member name="M:Microsoft.Windows.AI.Foundation.EmbeddingVector.#ctor(System.Single[],System.Guid)">
+      <summary>Initializes a new instance of the <c>EmbeddingVector</c> class.</summary>
+      <param name="data">The numeric values of the embedding.</param>
+      <param name="vectorSpaceID">The identifier of the vector space associated with the embedding.</param>
+    </member>
+    <member name="M:Microsoft.Windows.AI.Foundation.EmbeddingVector.GetValues(System.Single[])">
+      <summary>Copies the embedding values into a caller-provided array.</summary>
+      <param name="values">The destination array that receives the embedding values.</param>
+    </member>
+    <member name="P:Microsoft.Windows.AI.Foundation.EmbeddingVector.Size">
+      <summary>Gets the number of values in the embedding.</summary>
+    </member>
+    <member name="P:Microsoft.Windows.AI.Foundation.EmbeddingVector.VectorSpaceId">
+      <summary>Gets the identifier of the vector space for the embedding.</summary>
+    </member>
+  </members>
+</doc>

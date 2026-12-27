@@ -1,0 +1,146 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Machine>USER</Machine>
+    <WindowsUser>ugoL</WindowsUser>
+    <TargetPlatformIdentifier>UAP</TargetPlatformIdentifier>
+    <TargetOsVersion>10.0</TargetOsVersion>
+    <TargetOsDescription>Windows 10.0</TargetOsDescription>
+    <SolutionConfiguration>Debug|x64</SolutionConfiguration>
+    <PackageArchitecture>x64</PackageArchitecture>
+    <PackageIdentityName>92333433-9c43-480f-8cb1-22cbea2ec945</PackageIdentityName>
+    <PackageIdentityPublisher>CN=ugoL</PackageIdentityPublisher>
+    <IntermediateOutputPath>C:\Users\User\source\repos\AMOLED.WindowsSuite\AMOLED.WindowsSuite\x64\Debug\</IntermediateOutputPath>
+    <RemoteDeploymentType>CopyToDevice</RemoteDeploymentType>
+    <PackageRegistrationPath></PackageRegistrationPath>
+    <RemoveNonLayoutFiles>false</RemoveNonLayoutFiles>
+    <DeployOptionalPackages>false</DeployOptionalPackages>
+    <WindowsSdkPath>C:\Program Files %28x86%29\Windows Kits\10\</WindowsSdkPath>
+    <LayoutDir>C:\Users\User\source\repos\AMOLED.WindowsSuite\x64\Debug\AMOLED.WindowsSuite\AppX</LayoutDir>
+    <RegisteredManifestChecksum>B951083A112364841A704AC0312F4190C605AA367D4EE9BCA9BEFFEDE8C63249</RegisteredManifestChecksum>
+    <RegisteredPackageMoniker>92333433-9c43-480f-8cb1-22cbea2ec945_1.0.0.0_x64__2zw60y8dmy1ac</RegisteredPackageMoniker>
+    <RegisteredUserModeAppID>92333433-9c43-480f-8cb1-22cbea2ec945_2zw60y8dmy1ac!App</RegisteredUserModeAppID>
+    <RegisteredPackageID>92333433-9c43-480f-8cb1-22cbea2ec945</RegisteredPackageID>
+    <RegisteredPackagePublisher>CN=ugoL</RegisteredPackagePublisher>
+    <RegisteredVersion>1.0.0.0</RegisteredVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <AppXManifest Include="C:\Users\User\source\repos\AMOLED.WindowsSuite\x64\Debug\AMOLED.WindowsSuite\AppxManifest.xml">
+      <PackagePath>AppxManifest.xml</PackagePath>
+      <ReRegisterAppIfChanged>true</ReRegisterAppIfChanged>
+      <Modified>2026-12-27T07:00:33.234</Modified>
+    </AppXManifest>
+  </ItemGroup>
+  <ItemGroup>
+    <AppxPackagedFile Include="C:\Users\User\source\repos\AMOLED.WindowsSuite\x64\Debug\AMOLED.WindowsSuite\AMOLED_WindowsSuite.exe">
+      <PackagePath>AMOLED_WindowsSuite.exe</PackagePath>
+      <Modified>2026-12-27T07:00:32.546</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\User\source\repos\AMOLED.WindowsSuite\packages\Microsoft.Web.WebView2.1.0.3719.77\build\..\runtimes\win-x64\native_uap\Microsoft.Web.WebView2.Core.dll">
+      <PackagePath>Microsoft.Web.WebView2.Core.dll</PackagePath>
+      <Modified>2026-01-14T10:12:50.000</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\User\source\repos\AMOLED.WindowsSuite\packages\Microsoft.Web.WebView2.1.0.3719.77\lib\Microsoft.Web.WebView2.Core.winmd">
+      <PackagePath>Microsoft.Web.WebView2.Core.winmd</PackagePath>
+      <Modified>2026-01-14T10:12:26.000</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\User\source\repos\AMOLED.WindowsSuite\AMOLED.WindowsSuite\Assets\LockScreenLogo.scale-200.png">
+      <PackagePath>Assets\LockScreenLogo.scale-200.png</PackagePath>
+      <Modified>2026-12-27T06:28:41.175</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\User\source\repos\AMOLED.WindowsSuite\AMOLED.WindowsSuite\Assets\SplashScreen.scale-200.png">
+      <PackagePath>Assets\SplashScreen.scale-200.png</PackagePath>
+      <Modified>2026-12-27T06:28:41.175</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\User\source\repos\AMOLED.WindowsSuite\AMOLED.WindowsSuite\Assets\Square150x150Logo.scale-200.png">
+      <PackagePath>Assets\Square150x150Logo.scale-200.png</PackagePath>
+      <Modified>2026-12-27T06:28:41.176</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\User\source\repos\AMOLED.WindowsSuite\AMOLED.WindowsSuite\Assets\Square44x44Logo.scale-200.png">
+      <PackagePath>Assets\Square44x44Logo.scale-200.png</PackagePath>
+      <Modified>2026-12-27T06:28:41.176</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\User\source\repos\AMOLED.WindowsSuite\AMOLED.WindowsSuite\Assets\Square44x44Logo.targetsize-24_altform-unplated.png">
+      <PackagePath>Assets\Square44x44Logo.targetsize-24_altform-unplated.png</PackagePath>
+      <Modified>2026-12-27T06:28:41.177</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\User\source\repos\AMOLED.WindowsSuite\AMOLED.WindowsSuite\Assets\Square44x44Logo.targetsize-48_altform-lightunplated.png">
+      <PackagePath>Assets\Square44x44Logo.targetsize-48_altform-lightunplated.png</PackagePath>
+      <Modified>2026-12-27T06:28:41.177</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\User\source\repos\AMOLED.WindowsSuite\AMOLED.WindowsSuite\Assets\StoreLogo.png">
+      <PackagePath>Assets\StoreLogo.png</PackagePath>
+      <Modified>2026-12-27T06:28:41.177</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\User\source\repos\AMOLED.WindowsSuite\AMOLED.WindowsSuite\Assets\Wide310x150Logo.scale-200.png">
+      <PackagePath>Assets\Wide310x150Logo.scale-200.png</PackagePath>
+      <Modified>2026-12-27T06:28:41.178</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\User\source\repos\AMOLED.WindowsSuite\x64\Debug\AMOLED.WindowsSuite\AMOLED_WindowsSuite.winmd">
+      <PackagePath>AMOLED_WindowsSuite.winmd</PackagePath>
+      <Modified>2026-12-27T06:54:43.396</Modified>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\User\source\repos\AMOLED.WindowsSuite\x64\Debug\AMOLED.WindowsSuite\resources.pri">
+      <PackagePath>resources.pri</PackagePath>
+      <Modified>2026-12-27T07:00:32.874</Modified>
+    </AppxPackagedFile>
+  </ItemGroup>
+  <ItemGroup>
+    <ResolvedSDKReference Include="C:\Users\User\source\repos\AMOLED.WindowsSuite\packages\Microsoft.WindowsAppSDK.Runtime.2.7.2\build\..\tools\MSIX\win10-x86\Microsoft.WindowsAppRuntime.2.msix">
+      <Name>Microsoft.WindowsAppRuntime.2</Name>
+      <Version>2.7.2.0</Version>
+      <Architecture>x86</Architecture>
+      <FrameworkIdentity>Name = Microsoft.WindowsAppRuntime.2, MinVersion = 2.7.2.0, Publisher = %27CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US%27</FrameworkIdentity>
+      <AppxLocation>C:\Users\User\source\repos\AMOLED.WindowsSuite\packages\Microsoft.WindowsAppSDK.Runtime.2.7.2\build\..\tools\MSIX\win10-x86\Microsoft.WindowsAppRuntime.2.msix</AppxLocation>
+      <MoreInfo></MoreInfo>
+    </ResolvedSDKReference>
+    <ResolvedSDKReference Include="C:\Users\User\source\repos\AMOLED.WindowsSuite\packages\Microsoft.WindowsAppSDK.Runtime.2.7.2\build\..\tools\MSIX\win10-x86\Microsoft.WindowsAppRuntime.2.msix">
+      <Name>Microsoft.WindowsAppRuntime.2</Name>
+      <Version>2.7.2.0</Version>
+      <Architecture>win32</Architecture>
+      <FrameworkIdentity>Name = Microsoft.WindowsAppRuntime.2, MinVersion = 2.7.2.0, Publisher = %27CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US%27</FrameworkIdentity>
+      <AppxLocation>C:\Users\User\source\repos\AMOLED.WindowsSuite\packages\Microsoft.WindowsAppSDK.Runtime.2.7.2\build\..\tools\MSIX\win10-x86\Microsoft.WindowsAppRuntime.2.msix</AppxLocation>
+      <MoreInfo></MoreInfo>
+    </ResolvedSDKReference>
+    <ResolvedSDKReference Include="C:\Users\User\source\repos\AMOLED.WindowsSuite\packages\Microsoft.WindowsAppSDK.Runtime.2.7.2\build\..\tools\MSIX\win10-x64\Microsoft.WindowsAppRuntime.2.msix">
+      <Name>Microsoft.WindowsAppRuntime.2</Name>
+      <Version>2.7.2.0</Version>
+      <Architecture>x64</Architecture>
+      <FrameworkIdentity>Name = Microsoft.WindowsAppRuntime.2, MinVersion = 2.7.2.0, Publisher = %27CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US%27</FrameworkIdentity>
+      <AppxLocation>C:\Users\User\source\repos\AMOLED.WindowsSuite\packages\Microsoft.WindowsAppSDK.Runtime.2.7.2\build\..\tools\MSIX\win10-x64\Microsoft.WindowsAppRuntime.2.msix</AppxLocation>
+      <MoreInfo></MoreInfo>
+    </ResolvedSDKReference>
+    <ResolvedSDKReference Include="C:\Users\User\source\repos\AMOLED.WindowsSuite\packages\Microsoft.WindowsAppSDK.Runtime.2.7.2\build\..\tools\MSIX\win10-arm64\Microsoft.WindowsAppRuntime.2.msix">
+      <Name>Microsoft.WindowsAppRuntime.2</Name>
+      <Version>2.7.2.0</Version>
+      <Architecture>arm64</Architecture>
+      <FrameworkIdentity>Name = Microsoft.WindowsAppRuntime.2, MinVersion = 2.7.2.0, Publisher = %27CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US%27</FrameworkIdentity>
+      <AppxLocation>C:\Users\User\source\repos\AMOLED.WindowsSuite\packages\Microsoft.WindowsAppSDK.Runtime.2.7.2\build\..\tools\MSIX\win10-arm64\Microsoft.WindowsAppRuntime.2.msix</AppxLocation>
+      <MoreInfo></MoreInfo>
+    </ResolvedSDKReference>
+    <ResolvedSDKReference Include="C:\Program Files %28x86%29\Microsoft SDKs\Windows Kits\10\ExtensionSDKs\Microsoft.VCLibs.Desktop\14.0\">
+      <Name>Microsoft.VCLibs.140.00.Debug.UWPDesktop</Name>
+      <Version>14.0.33728.0</Version>
+      <Architecture>ARM64</Architecture>
+      <FrameworkIdentity>Name = Microsoft.VCLibs.140.00.Debug.UWPDesktop, MinVersion = 14.0.33728.0, Publisher = %27CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US%27</FrameworkIdentity>
+      <AppxLocation>C:\Program Files %28x86%29\Microsoft SDKs\Windows Kits\10\ExtensionSDKs\Microsoft.VCLibs.Desktop\14.0\.\AppX\Debug\ARM64\Microsoft.VCLibs.ARM64.Debug.14.00.Desktop.appx</AppxLocation>
+      <MoreInfo></MoreInfo>
+    </ResolvedSDKReference>
+    <ResolvedSDKReference Include="C:\Program Files %28x86%29\Microsoft SDKs\Windows Kits\10\ExtensionSDKs\Microsoft.VCLibs.Desktop\14.0\">
+      <Name>Microsoft.VCLibs.140.00.Debug.UWPDesktop</Name>
+      <Version>14.0.33728.0</Version>
+      <Architecture>x64</Architecture>
+      <FrameworkIdentity>Name = Microsoft.VCLibs.140.00.Debug.UWPDesktop, MinVersion = 14.0.33728.0, Publisher = %27CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US%27</FrameworkIdentity>
+      <AppxLocation>C:\Program Files %28x86%29\Microsoft SDKs\Windows Kits\10\ExtensionSDKs\Microsoft.VCLibs.Desktop\14.0\.\AppX\Debug\x64\Microsoft.VCLibs.x64.Debug.14.00.Desktop.appx</AppxLocation>
+      <MoreInfo></MoreInfo>
+    </ResolvedSDKReference>
+    <ResolvedSDKReference Include="C:\Program Files %28x86%29\Microsoft SDKs\Windows Kits\10\ExtensionSDKs\Microsoft.VCLibs.Desktop\14.0\">
+      <Name>Microsoft.VCLibs.140.00.Debug.UWPDesktop</Name>
+      <Version>14.0.33728.0</Version>
+      <Architecture>x86</Architecture>
+      <FrameworkIdentity>Name = Microsoft.VCLibs.140.00.Debug.UWPDesktop, MinVersion = 14.0.33728.0, Publisher = %27CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US%27</FrameworkIdentity>
+      <AppxLocation>C:\Program Files %28x86%29\Microsoft SDKs\Windows Kits\10\ExtensionSDKs\Microsoft.VCLibs.Desktop\14.0\.\AppX\Debug\x86\Microsoft.VCLibs.x86.Debug.14.00.Desktop.appx</AppxLocation>
+      <MoreInfo></MoreInfo>
+    </ResolvedSDKReference>
+  </ItemGroup>
+</Project>

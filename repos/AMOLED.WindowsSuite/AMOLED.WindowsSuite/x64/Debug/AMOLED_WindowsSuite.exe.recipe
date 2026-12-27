@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project>
+  <ProjectOutputs>
+    <ProjectOutput>
+      <FullPath>C:\Users\User\source\repos\AMOLED.WindowsSuite\x64\Debug\AMOLED.WindowsSuite\AMOLED_WindowsSuite.exe</FullPath>
+    </ProjectOutput>
+  </ProjectOutputs>
+  <ContentFiles>
+    <ContentFile>
+      <FullPath>C:\Users\User\source\repos\AMOLED.WindowsSuite\AMOLED.WindowsSuite\Assets\LockScreenLogo.scale-200.png</FullPath>
+    </ContentFile>
+    <ContentFile>
+      <FullPath>C:\Users\User\source\repos\AMOLED.WindowsSuite\AMOLED.WindowsSuite\Assets\SplashScreen.scale-200.png</FullPath>
+    </ContentFile>
+    <ContentFile>
+      <FullPath>C:\Users\User\source\repos\AMOLED.WindowsSuite\AMOLED.WindowsSuite\Assets\Square150x150Logo.scale-200.png</FullPath>
+    </ContentFile>
+    <ContentFile>
+      <FullPath>C:\Users\User\source\repos\AMOLED.WindowsSuite\AMOLED.WindowsSuite\Assets\Square44x44Logo.scale-200.png</FullPath>
+    </ContentFile>
+    <ContentFile>
+      <FullPath>C:\Users\User\source\repos\AMOLED.WindowsSuite\AMOLED.WindowsSuite\Assets\Square44x44Logo.targetsize-24_altform-unplated.png</FullPath>
+    </ContentFile>
+    <ContentFile>
+      <FullPath>C:\Users\User\source\repos\AMOLED.WindowsSuite\AMOLED.WindowsSuite\Assets\Square44x44Logo.targetsize-48_altform-lightunplated.png</FullPath>
+    </ContentFile>
+    <ContentFile>
+      <FullPath>C:\Users\User\source\repos\AMOLED.WindowsSuite\AMOLED.WindowsSuite\Assets\StoreLogo.png</FullPath>
+    </ContentFile>
+    <ContentFile>
+      <FullPath>C:\Users\User\source\repos\AMOLED.WindowsSuite\AMOLED.WindowsSuite\Assets\Wide310x150Logo.scale-200.png</FullPath>
+    </ContentFile>
+  </ContentFiles>
+  <SatelliteDlls />
+  <NonRecipeFileRefs />
+</Project>

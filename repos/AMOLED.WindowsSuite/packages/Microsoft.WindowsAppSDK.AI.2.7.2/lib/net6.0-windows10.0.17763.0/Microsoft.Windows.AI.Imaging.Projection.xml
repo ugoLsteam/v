@@ -1,0 +1,275 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) Microsoft Corporation. All rights reserved. -->
+<doc>
+  <assembly>
+    <name>Microsoft.Windows.AI.Imaging.Projection</name>
+  </assembly>
+  <members>
+    <member name="T:Microsoft.Windows.AI.Imaging.ImageDescriptionKind">
+      <summary>Specifies the style of description to generate for an image.</summary>
+    </member>
+    <member name="F:Microsoft.Windows.AI.Imaging.ImageDescriptionKind.BriefDescription">
+      <summary>Requests a concise image description.</summary>
+    </member>
+    <member name="F:Microsoft.Windows.AI.Imaging.ImageDescriptionKind.DetailedDescription">
+      <summary>Requests a more detailed image description.</summary>
+    </member>
+    <member name="F:Microsoft.Windows.AI.Imaging.ImageDescriptionKind.DiagramDescription">
+      <summary>Requests a description optimized for diagrams and structured visuals.</summary>
+    </member>
+    <member name="F:Microsoft.Windows.AI.Imaging.ImageDescriptionKind.AccessibleDescription">
+      <summary>Requests a description intended for accessibility scenarios.</summary>
+    </member>
+    <member name="T:Microsoft.Windows.AI.Imaging.ImageDescriptionResultStatus">
+      <summary>Represents the status of an image description request.</summary>
+    </member>
+    <member name="F:Microsoft.Windows.AI.Imaging.ImageDescriptionResultStatus.Complete">
+      <summary>The description completed successfully.</summary>
+    </member>
+    <member name="F:Microsoft.Windows.AI.Imaging.ImageDescriptionResultStatus.InProgress">
+      <summary>The description is still being generated.</summary>
+    </member>
+    <member name="F:Microsoft.Windows.AI.Imaging.ImageDescriptionResultStatus.BlockedByPolicy">
+      <summary>The request was blocked by policy.</summary>
+    </member>
+    <member name="F:Microsoft.Windows.AI.Imaging.ImageDescriptionResultStatus.ImageBlockedByContentModeration">
+      <summary>The source image was blocked by content moderation.</summary>
+    </member>
+    <member name="F:Microsoft.Windows.AI.Imaging.ImageDescriptionResultStatus.TextInImageBlockedByContentModeration">
+      <summary>The text detected in the image was blocked by content moderation.</summary>
+    </member>
+    <member name="F:Microsoft.Windows.AI.Imaging.ImageDescriptionResultStatus.DescriptionTextBlockedByContentModeration">
+      <summary>The generated description text was blocked by content moderation.</summary>
+    </member>
+    <member name="F:Microsoft.Windows.AI.Imaging.ImageDescriptionResultStatus.ImageHasTooMuchText">
+      <summary>The image contains too much text to generate a description.</summary>
+    </member>
+    <member name="F:Microsoft.Windows.AI.Imaging.ImageDescriptionResultStatus.InternalError">
+      <summary>An internal error prevented description generation.</summary>
+    </member>
+    <member name="T:Microsoft.Windows.AI.Imaging.ImageDescriptionResult">
+      <summary>Contains the output of an image description request.</summary>
+    </member>
+    <member name="P:Microsoft.Windows.AI.Imaging.ImageDescriptionResult.Description">
+      <summary>Gets the generated description text.</summary>
+    </member>
+    <member name="P:Microsoft.Windows.AI.Imaging.ImageDescriptionResult.Status">
+      <summary>Gets the status of the description request.</summary>
+    </member>
+    <member name="T:Microsoft.Windows.AI.Imaging.ImageDescriptionGenerator">
+      <summary>Generates textual descriptions for images.</summary>
+    </member>
+    <member name="M:Microsoft.Windows.AI.Imaging.ImageDescriptionGenerator.DescribeAsync(Microsoft.Graphics.Imaging.ImageBuffer,Microsoft.Windows.AI.Imaging.ImageDescriptionKind,Microsoft.Windows.AI.ContentSafety.ContentFilterOptions)">
+      <summary>Starts generating a description for an image.</summary>
+      <param name="image">The image to describe.</param>
+      <param name="kind">The style of description to generate.</param>
+      <param name="contentFilterOptions">The content filtering options to apply to the request.</param>
+      <returns>An asynchronous operation that produces an <c>ImageDescriptionResult</c>.</returns>
+    </member>
+    <member name="M:Microsoft.Windows.AI.Imaging.ImageDescriptionGenerator.GetReadyState">
+      <summary>Gets the current readiness state for the image description feature.</summary>
+      <returns>The readiness state for the feature.</returns>
+    </member>
+    <member name="M:Microsoft.Windows.AI.Imaging.ImageDescriptionGenerator.EnsureReadyAsync">
+      <summary>Ensures that the image description feature is installed and ready to use.</summary>
+      <returns>An asynchronous operation that reports readiness progress and result information.</returns>
+    </member>
+    <member name="M:Microsoft.Windows.AI.Imaging.ImageDescriptionGenerator.CreateAsync">
+      <summary>Creates an <c>ImageDescriptionGenerator</c>.</summary>
+      <returns>An asynchronous operation that returns the created generator.</returns>
+    </member>
+    <member name="T:Microsoft.Windows.AI.Imaging.ImageObjectExtractorHint">
+      <summary>Specifies hints that guide image object extraction.</summary>
+    </member>
+    <member name="M:Microsoft.Windows.AI.Imaging.ImageObjectExtractorHint.#ctor(Windows.Foundation.Collections.IVector{Windows.Graphics.RectInt32},Windows.Foundation.Collections.IVector{Windows.Graphics.PointInt32},Windows.Foundation.Collections.IVector{Windows.Graphics.PointInt32})">
+      <summary>Initializes a new instance of the <c>ImageObjectExtractorHint</c> class.</summary>
+      <param name="includeRects">Rectangular regions to prefer when extracting the object.</param>
+      <param name="includePoints">Points that should be included in the extracted object.</param>
+      <param name="excludePoints">Points that should be excluded from the extracted object.</param>
+    </member>
+    <member name="P:Microsoft.Windows.AI.Imaging.ImageObjectExtractorHint.IncludeRects">
+      <summary>Gets the rectangular inclusion hints.</summary>
+    </member>
+    <member name="P:Microsoft.Windows.AI.Imaging.ImageObjectExtractorHint.IncludePoints">
+      <summary>Gets the point inclusion hints.</summary>
+    </member>
+    <member name="P:Microsoft.Windows.AI.Imaging.ImageObjectExtractorHint.ExcludePoints">
+      <summary>Gets the point exclusion hints.</summary>
+    </member>
+    <member name="T:Microsoft.Windows.AI.Imaging.ImageObjectExtractor">
+      <summary>Extracts an object mask from an image.</summary>
+    </member>
+    <member name="M:Microsoft.Windows.AI.Imaging.ImageObjectExtractor.GetSoftwareBitmapObjectMask(Microsoft.Windows.AI.Imaging.ImageObjectExtractorHint)">
+      <summary>Generates an object mask as a <c>SoftwareBitmap</c>.</summary>
+      <param name="hint">The extraction hints to apply.</param>
+      <returns>A bitmap mask for the selected object.</returns>
+    </member>
+    <member name="M:Microsoft.Windows.AI.Imaging.ImageObjectExtractor.GetImageBufferObjectMask(Microsoft.Windows.AI.Imaging.ImageObjectExtractorHint)">
+      <summary>Generates an object mask as an <c>ImageBuffer</c>.</summary>
+      <param name="hint">The extraction hints to apply.</param>
+      <returns>An image buffer mask for the selected object.</returns>
+    </member>
+    <member name="M:Microsoft.Windows.AI.Imaging.ImageObjectExtractor.CreateWithSoftwareBitmapAsync(Windows.Graphics.Imaging.SoftwareBitmap)">
+      <summary>Creates an extractor from a <c>SoftwareBitmap</c>.</summary>
+      <param name="softwareBitmap">The source bitmap to analyze.</param>
+      <returns>An asynchronous operation that returns the created extractor.</returns>
+    </member>
+    <member name="M:Microsoft.Windows.AI.Imaging.ImageObjectExtractor.CreateWithImageBufferAsync(Microsoft.Graphics.Imaging.ImageBuffer)">
+      <summary>Creates an extractor from an <c>ImageBuffer</c>.</summary>
+      <param name="imageBuffer">The source image buffer to analyze.</param>
+      <returns>An asynchronous operation that returns the created extractor.</returns>
+    </member>
+    <member name="M:Microsoft.Windows.AI.Imaging.ImageObjectExtractor.GetReadyState">
+      <summary>Gets the current readiness state for the object extraction feature.</summary>
+      <returns>The readiness state for the feature.</returns>
+    </member>
+    <member name="M:Microsoft.Windows.AI.Imaging.ImageObjectExtractor.EnsureReadyAsync">
+      <summary>Ensures that the object extraction feature is installed and ready to use.</summary>
+      <returns>An asynchronous operation that reports readiness progress and result information.</returns>
+    </member>
+    <member name="T:Microsoft.Windows.AI.Imaging.ImageObjectRemover">
+      <summary>Removes masked regions from images.</summary>
+    </member>
+    <member name="M:Microsoft.Windows.AI.Imaging.ImageObjectRemover.RemoveFromSoftwareBitmap(Windows.Graphics.Imaging.SoftwareBitmap,Windows.Graphics.Imaging.SoftwareBitmap)">
+      <summary>Removes a masked region from a <c>SoftwareBitmap</c>.</summary>
+      <param name="softwareBitmap">The source bitmap.</param>
+      <param name="softwareBitmapMask">The mask that identifies the region to remove.</param>
+      <returns>A new bitmap with the masked region removed.</returns>
+    </member>
+    <member name="M:Microsoft.Windows.AI.Imaging.ImageObjectRemover.RemoveFromImageBuffer(Microsoft.Graphics.Imaging.ImageBuffer,Microsoft.Graphics.Imaging.ImageBuffer)">
+      <summary>Removes a masked region from an <c>ImageBuffer</c>.</summary>
+      <param name="imageBuffer">The source image buffer.</param>
+      <param name="imageBufferMask">The mask that identifies the region to remove.</param>
+      <returns>A new image buffer with the masked region removed.</returns>
+    </member>
+    <member name="M:Microsoft.Windows.AI.Imaging.ImageObjectRemover.GetReadyState">
+      <summary>Gets the current readiness state for the object removal feature.</summary>
+      <returns>The readiness state for the feature.</returns>
+    </member>
+    <member name="M:Microsoft.Windows.AI.Imaging.ImageObjectRemover.EnsureReadyAsync">
+      <summary>Ensures that the object removal feature is installed and ready to use.</summary>
+      <returns>An asynchronous operation that reports readiness progress and result information.</returns>
+    </member>
+    <member name="M:Microsoft.Windows.AI.Imaging.ImageObjectRemover.CreateAsync">
+      <summary>Creates an <c>ImageObjectRemover</c>.</summary>
+      <returns>An asynchronous operation that returns the created remover.</returns>
+    </member>
+    <member name="T:Microsoft.Windows.AI.Imaging.ImageScaler">
+      <summary>Scales images to a requested size.</summary>
+    </member>
+    <member name="M:Microsoft.Windows.AI.Imaging.ImageScaler.ScaleSoftwareBitmap(Windows.Graphics.Imaging.SoftwareBitmap,System.Int32,System.Int32)">
+      <summary>Scales a <c>SoftwareBitmap</c> to the specified dimensions.</summary>
+      <param name="softwareBitmap">The source bitmap.</param>
+      <param name="width">The requested output width, in pixels.</param>
+      <param name="height">The requested output height, in pixels.</param>
+      <returns>A scaled bitmap.</returns>
+    </member>
+    <member name="M:Microsoft.Windows.AI.Imaging.ImageScaler.ScaleImageBuffer(Microsoft.Graphics.Imaging.ImageBuffer,System.Int32,System.Int32)">
+      <summary>Scales an <c>ImageBuffer</c> to the specified dimensions.</summary>
+      <param name="imageBuffer">The source image buffer.</param>
+      <param name="width">The requested output width, in pixels.</param>
+      <param name="height">The requested output height, in pixels.</param>
+      <returns>A scaled image buffer.</returns>
+    </member>
+    <member name="P:Microsoft.Windows.AI.Imaging.ImageScaler.MaxSupportedScaleFactor">
+      <summary>Gets the maximum scaling factor supported by the scaler.</summary>
+    </member>
+    <member name="M:Microsoft.Windows.AI.Imaging.ImageScaler.GetReadyState">
+      <summary>Gets the current readiness state for the image scaling feature.</summary>
+      <returns>The readiness state for the feature.</returns>
+    </member>
+    <member name="M:Microsoft.Windows.AI.Imaging.ImageScaler.EnsureReadyAsync">
+      <summary>Ensures that the image scaling feature is installed and ready to use.</summary>
+      <returns>An asynchronous operation that reports readiness progress and result information.</returns>
+    </member>
+    <member name="M:Microsoft.Windows.AI.Imaging.ImageScaler.CreateAsync">
+      <summary>Creates an <c>ImageScaler</c>.</summary>
+      <returns>An asynchronous operation that returns the created scaler.</returns>
+    </member>
+    <member name="T:Microsoft.Windows.AI.Imaging.RecognizedTextBoundingBox">
+      <summary>Represents the corner points of recognized text.</summary>
+    </member>
+    <member name="F:Microsoft.Windows.AI.Imaging.RecognizedTextBoundingBox.BottomLeft">
+      <summary>The bottom-left corner of the bounding box.</summary>
+    </member>
+    <member name="F:Microsoft.Windows.AI.Imaging.RecognizedTextBoundingBox.BottomRight">
+      <summary>The bottom-right corner of the bounding box.</summary>
+    </member>
+    <member name="F:Microsoft.Windows.AI.Imaging.RecognizedTextBoundingBox.TopLeft">
+      <summary>The top-left corner of the bounding box.</summary>
+    </member>
+    <member name="F:Microsoft.Windows.AI.Imaging.RecognizedTextBoundingBox.TopRight">
+      <summary>The top-right corner of the bounding box.</summary>
+    </member>
+    <member name="T:Microsoft.Windows.AI.Imaging.RecognizedWord">
+      <summary>Represents a word recognized in an image.</summary>
+    </member>
+    <member name="P:Microsoft.Windows.AI.Imaging.RecognizedWord.Text">
+      <summary>Gets the recognized text.</summary>
+    </member>
+    <member name="P:Microsoft.Windows.AI.Imaging.RecognizedWord.BoundingBox">
+      <summary>Gets the bounding box of the recognized word.</summary>
+    </member>
+    <member name="P:Microsoft.Windows.AI.Imaging.RecognizedWord.MatchConfidence">
+      <summary>Gets the confidence score for the recognized word.</summary>
+    </member>
+    <member name="T:Microsoft.Windows.AI.Imaging.RecognizedLineStyle">
+      <summary>Specifies the detected style of a recognized text line.</summary>
+    </member>
+    <member name="F:Microsoft.Windows.AI.Imaging.RecognizedLineStyle.Handwritten">
+      <summary>The line was detected as handwritten text.</summary>
+    </member>
+    <member name="T:Microsoft.Windows.AI.Imaging.RecognizedLine">
+      <summary>Represents a line of text recognized in an image.</summary>
+    </member>
+    <member name="P:Microsoft.Windows.AI.Imaging.RecognizedLine.Text">
+      <summary>Gets the recognized text.</summary>
+    </member>
+    <member name="P:Microsoft.Windows.AI.Imaging.RecognizedLine.BoundingBox">
+      <summary>Gets the bounding box of the recognized line.</summary>
+    </member>
+    <member name="P:Microsoft.Windows.AI.Imaging.RecognizedLine.Words">
+      <summary>Gets the words that make up the recognized line.</summary>
+    </member>
+    <member name="P:Microsoft.Windows.AI.Imaging.RecognizedLine.Style">
+      <summary>Gets the detected style of the recognized line.</summary>
+    </member>
+    <member name="P:Microsoft.Windows.AI.Imaging.RecognizedLine.LineStyleConfidence">
+      <summary>Gets the confidence score for the detected line style.</summary>
+    </member>
+    <member name="T:Microsoft.Windows.AI.Imaging.RecognizedText">
+      <summary>Represents text recognized from an image.</summary>
+    </member>
+    <member name="P:Microsoft.Windows.AI.Imaging.RecognizedText.Lines">
+      <summary>Gets the collection of recognized text lines.</summary>
+    </member>
+    <member name="P:Microsoft.Windows.AI.Imaging.RecognizedText.TextAngle">
+      <summary>Gets the detected rotation angle of the text.</summary>
+    </member>
+    <member name="T:Microsoft.Windows.AI.Imaging.TextRecognizer">
+      <summary>Recognizes text from images.</summary>
+    </member>
+    <member name="M:Microsoft.Windows.AI.Imaging.TextRecognizer.RecognizeTextFromImageAsync(Microsoft.Graphics.Imaging.ImageBuffer)">
+      <summary>Recognizes text from an image asynchronously.</summary>
+      <param name="imageBuffer">The image buffer to analyze.</param>
+      <returns>An asynchronous operation that produces recognized text.</returns>
+    </member>
+    <member name="M:Microsoft.Windows.AI.Imaging.TextRecognizer.RecognizeTextFromImage(Microsoft.Graphics.Imaging.ImageBuffer)">
+      <summary>Recognizes text from an image synchronously.</summary>
+      <param name="imageBuffer">The image buffer to analyze.</param>
+      <returns>The recognized text.</returns>
+    </member>
+    <member name="M:Microsoft.Windows.AI.Imaging.TextRecognizer.GetReadyState">
+      <summary>Gets the current readiness state for the text recognition feature.</summary>
+      <returns>The readiness state for the feature.</returns>
+    </member>
+    <member name="M:Microsoft.Windows.AI.Imaging.TextRecognizer.EnsureReadyAsync">
+      <summary>Ensures that the text recognition feature is installed and ready to use.</summary>
+      <returns>An asynchronous operation that reports readiness progress and result information.</returns>
+    </member>
+    <member name="M:Microsoft.Windows.AI.Imaging.TextRecognizer.CreateAsync">
+      <summary>Creates a <c>TextRecognizer</c>.</summary>
+      <returns>An asynchronous operation that returns the created recognizer.</returns>
+    </member>
+  </members>
+</doc>

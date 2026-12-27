@@ -1,0 +1,83 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) Microsoft Corporation. All rights reserved. -->
+<doc>
+  <assembly>
+    <name>Microsoft.Windows.AI.ContentSafety</name>
+  </assembly>
+  <members>
+    <member name="T:Microsoft.Windows.AI.ContentSafety.SeverityLevel">
+      <summary>Specifies a content severity threshold.</summary>
+    </member>
+    <member name="F:Microsoft.Windows.AI.ContentSafety.SeverityLevel.Minimum">
+      <summary>Applies the strictest filtering threshold.</summary>
+    </member>
+    <member name="F:Microsoft.Windows.AI.ContentSafety.SeverityLevel.Low">
+      <summary>Applies a low filtering threshold, blocking medium and higher severity content.</summary>
+    </member>
+    <member name="F:Microsoft.Windows.AI.ContentSafety.SeverityLevel.Medium">
+      <summary>Applies a moderate filtering threshold, blocking high severity content.</summary>
+    </member>
+    <member name="F:Microsoft.Windows.AI.ContentSafety.SeverityLevel.High">
+      <summary>Applies the least restrictive filtering threshold.</summary>
+    </member>
+    <member name="T:Microsoft.Windows.AI.ContentSafety.TextContentFilterSeverity">
+      <summary>Defines severity thresholds for text content categories.</summary>
+    </member>
+    <member name="M:Microsoft.Windows.AI.ContentSafety.TextContentFilterSeverity.#ctor">
+      <summary>Initializes a new instance of the <c>TextContentFilterSeverity</c> class.</summary>
+    </member>
+    <member name="M:Microsoft.Windows.AI.ContentSafety.TextContentFilterSeverity.#ctor(Microsoft.Windows.AI.ContentSafety.SeverityLevel)">
+      <summary>Initializes all text content categories to the same severity threshold.</summary>
+      <param name="severityForAllCategories">The severity threshold to apply to each category.</param>
+    </member>
+    <member name="P:Microsoft.Windows.AI.ContentSafety.TextContentFilterSeverity.Hate">
+      <summary>Gets or sets the severity threshold for hateful content.</summary>
+    </member>
+    <member name="P:Microsoft.Windows.AI.ContentSafety.TextContentFilterSeverity.Sexual">
+      <summary>Gets or sets the severity threshold for sexual content.</summary>
+    </member>
+    <member name="P:Microsoft.Windows.AI.ContentSafety.TextContentFilterSeverity.Violent">
+      <summary>Gets or sets the severity threshold for violent content.</summary>
+    </member>
+    <member name="P:Microsoft.Windows.AI.ContentSafety.TextContentFilterSeverity.SelfHarm">
+      <summary>Gets or sets the severity threshold for self-harm content.</summary>
+    </member>
+    <member name="T:Microsoft.Windows.AI.ContentSafety.ImageContentFilterSeverity">
+      <summary>Defines severity thresholds for image content categories.</summary>
+    </member>
+    <member name="M:Microsoft.Windows.AI.ContentSafety.ImageContentFilterSeverity.#ctor">
+      <summary>Initializes a new instance of the <c>ImageContentFilterSeverity</c> class.</summary>
+    </member>
+    <member name="M:Microsoft.Windows.AI.ContentSafety.ImageContentFilterSeverity.#ctor(Microsoft.Windows.AI.ContentSafety.SeverityLevel)">
+      <summary>Initializes all image content categories to the same severity threshold.</summary>
+      <param name="severityForAllCategories">The severity threshold to apply to each category.</param>
+    </member>
+    <member name="P:Microsoft.Windows.AI.ContentSafety.ImageContentFilterSeverity.AdultContentLevel">
+      <summary>Gets or sets the severity threshold for adult content.</summary>
+    </member>
+    <member name="P:Microsoft.Windows.AI.ContentSafety.ImageContentFilterSeverity.RacyContentLevel">
+      <summary>Gets or sets the severity threshold for racy content.</summary>
+    </member>
+    <member name="P:Microsoft.Windows.AI.ContentSafety.ImageContentFilterSeverity.GoryContentLevel">
+      <summary>Gets or sets the severity threshold for gory content.</summary>
+    </member>
+    <member name="P:Microsoft.Windows.AI.ContentSafety.ImageContentFilterSeverity.ViolentContentLevel">
+      <summary>Gets or sets the severity threshold for violent content.</summary>
+    </member>
+    <member name="T:Microsoft.Windows.AI.ContentSafety.ContentFilterOptions">
+      <summary>Specifies content filtering thresholds for prompts, responses, and images.</summary>
+    </member>
+    <member name="M:Microsoft.Windows.AI.ContentSafety.ContentFilterOptions.#ctor">
+      <summary>Initializes a new instance of the <c>ContentFilterOptions</c> class.</summary>
+    </member>
+    <member name="P:Microsoft.Windows.AI.ContentSafety.ContentFilterOptions.PromptMaxAllowedSeverityLevel">
+      <summary>Gets or sets the maximum allowed severity for prompt text.</summary>
+    </member>
+    <member name="P:Microsoft.Windows.AI.ContentSafety.ContentFilterOptions.ResponseMaxAllowedSeverityLevel">
+      <summary>Gets or sets the maximum allowed severity for generated response text.</summary>
+    </member>
+    <member name="P:Microsoft.Windows.AI.ContentSafety.ContentFilterOptions.ImageMaxAllowedSeverityLevel">
+      <summary>Gets or sets the maximum allowed severity for image content.</summary>
+    </member>
+  </members>
+</doc>

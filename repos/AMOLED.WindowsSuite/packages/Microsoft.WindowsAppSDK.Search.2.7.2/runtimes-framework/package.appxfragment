@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Fragment xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10">
+  <Extensions xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10">
+    <Extension Category="windows.activatableClass.inProcessServer">
+      <InProcessServer>
+        <Path>Microsoft.Windows.Search.dll</Path>
+        <ActivatableClass ActivatableClassId="Microsoft.Windows.Search.AppContentIndex.AppContentIndexer" ThreadingModel="both" />
+        <ActivatableClass ActivatableClassId="Microsoft.Windows.Search.AppContentIndex.GetOrCreateIndexOptions" ThreadingModel="both" />
+        <ActivatableClass ActivatableClassId="Microsoft.Windows.Search.AppContentIndex.GetOrCreateIndexResult" ThreadingModel="both" />
+        <ActivatableClass ActivatableClassId="Microsoft.Windows.Search.AppContentIndex.DeleteIndexResult" ThreadingModel="both" />
+        <ActivatableClass ActivatableClassId="Microsoft.Windows.Search.AppContentIndex.ContentItemReader" ThreadingModel="both" />
+        <ActivatableClass ActivatableClassId="Microsoft.Windows.Search.AppContentIndex.IndexableAppContent" ThreadingModel="both" />
+        <ActivatableClass ActivatableClassId="Microsoft.Windows.Search.AppContentIndex.AppManagedIndexableAppContent" ThreadingModel="both" />
+        <ActivatableClass ActivatableClassId="Microsoft.Windows.Search.AppContentIndex.AppIndexContentRegion" ThreadingModel="both" />
+        <ActivatableClass ActivatableClassId="Microsoft.Windows.Search.AppContentIndex.ContentRegionTextOptions" ThreadingModel="both" />
+        <ActivatableClass ActivatableClassId="Microsoft.Windows.Search.AppContentIndex.ContentRegionImageOptions" ThreadingModel="both" />
+        <ActivatableClass ActivatableClassId="Microsoft.Windows.Search.AppContentIndex.AppIndexTextQuery" ThreadingModel="both" />
+        <ActivatableClass ActivatableClassId="Microsoft.Windows.Search.AppContentIndex.AppIndexImageQuery" ThreadingModel="both" />
+        <ActivatableClass ActivatableClassId="Microsoft.Windows.Search.AppContentIndex.TextQueryOptions" ThreadingModel="both" />
+        <ActivatableClass ActivatableClassId="Microsoft.Windows.Search.AppContentIndex.ImageQueryOptions" ThreadingModel="both" />
+        <ActivatableClass ActivatableClassId="Microsoft.Windows.Search.AppContentIndex.AppIndexQueryMatch" ThreadingModel="both" />
+        <ActivatableClass ActivatableClassId="Microsoft.Windows.Search.AppContentIndex.AppContentIndexListener" ThreadingModel="both" />
+        <ActivatableClass ActivatableClassId="Microsoft.Windows.Search.AppContentIndex.IndexCapabilitiesOfCurrentSystem" ThreadingModel="both" />
+        <ActivatableClass ActivatableClassId="Microsoft.Windows.Search.AppContentIndex.IndexCapabilities" ThreadingModel="both" />
+        <ActivatableClass ActivatableClassId="Microsoft.Windows.Search.AppContentIndex.IndexCapabilityState" ThreadingModel="both" />
+        <ActivatableClass ActivatableClassId="Microsoft.Windows.Search.AppContentIndex.ContentItemStatusResult" ThreadingModel="both" />
+        <ActivatableClass ActivatableClassId="Microsoft.Windows.Search.AppContentIndex.ContentRegionStatusResult" ThreadingModel="both" />
+        <ActivatableClass ActivatableClassId="Microsoft.Windows.Search.AppContentIndex.ContentRegionStageStatusResult" ThreadingModel="both" />
+      </InProcessServer>
+    </Extension>
+  </Extensions>
+</Fragment>

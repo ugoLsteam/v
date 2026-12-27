@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+  Copyright (c) Microsoft Corporation. Licensed under the MIT License
+-->
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildThisFileDirectory)..\Microsoft.Internal.InteractiveExperiences.Common.targets"/>
+  <Import Project="$(MSBuildThisFileDirectory)BamoCodegen.targets" />
+  <Import Project="$(MSBuildThisFileDirectory)MessageCall.targets" />
+
+  <!-- Native C++ projects -->
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <!-- C++ header files are in "include" -->
+      <AdditionalIncludeDirectories>
+        $(MSBuildThisFileDirectory)..\..\include;
+        %(AdditionalIncludeDirectories)
+      </AdditionalIncludeDirectories>
+    </ClCompile>
+
+    <Link>
+      <!-- Static .lib files are in "lib\native" -->
+      <AdditionalDependencies>
+        $(MSBuildThisFileDirectory)..\..\lib\native\$(Ixp-Platform)\coremessagingxp.lib;
+        $(MSBuildThisFileDirectory)..\..\lib\native\$(Ixp-Platform)\Microsoft.DirectManipulation.UUID.lib;
+        $(MSBuildThisFileDirectory)..\..\lib\native\$(Ixp-Platform)\Microsoft.InputStateManager.lib;
+        $(MSBuildThisFileDirectory)..\..\lib\native\$(Ixp-Platform)\Microsoft.Internal.FrameworkUdk.lib;
+        $(MSBuildThisFileDirectory)..\..\lib\native\$(Ixp-Platform)\Microsoft.UI.Windowing.Core.Private.lib;
+        %(AdditionalDependencies)
+      </AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+</Project>

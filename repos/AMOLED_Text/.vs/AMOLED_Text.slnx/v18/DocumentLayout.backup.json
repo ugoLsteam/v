@@ -1,0 +1,42 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\User\\source\\repos\\AMOLED_Text\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{8463F72F-4F12-7390-C2F5-288BBEF92704}|AMOLED_Text\\AMOLED_Text.vcxproj|C:\\Users\\User\\source\\repos\\AMOLED_Text\\AMOLED_Text\\AMOLED_Text.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{8463F72F-4F12-7390-C2F5-288BBEF92704}|AMOLED_Text\\AMOLED_Text.vcxproj|solutionrelative:AMOLED_Text\\AMOLED_Text.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "AMOLED_Text.cpp",
+              "DocumentMoniker": "C:\\Users\\User\\source\\repos\\AMOLED_Text\\AMOLED_Text\\AMOLED_Text.cpp",
+              "RelativeDocumentMoniker": "AMOLED_Text\\AMOLED_Text.cpp",
+              "ToolTip": "C:\\Users\\User\\source\\repos\\AMOLED_Text\\AMOLED_Text\\AMOLED_Text.cpp",
+              "RelativeToolTip": "AMOLED_Text\\AMOLED_Text.cpp",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-12-27T05:27:18.216Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{cce594b6-0c39-4442-ba28-10c64ac7e89f}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

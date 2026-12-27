@@ -1,0 +1,177 @@
+<!-- Copyright (c) Microsoft Corporation. All rights reserved. -->
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003"
+         InitialTargets="WindowsAppSDKMLVerifyTransitiveDependencies">
+  <!-- Determine if auto-initialization is enabled -->
+  <PropertyGroup Condition="'$(DisableWindowsAppSDKAutoInitialize)' != 'true' and '$(DisableWindowsAppSDKMLAutoInitialize)' != 'true' and '$(WindowsMLNativeLinkOnnxRuntime)' != 'true'">
+    <WindowsAppSDKMLAutoInitialize>true</WindowsAppSDKMLAutoInitialize>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(WindowsAppSDKMLPassthroughOnnxRuntime)' == 'true'">
+    <WindowsAppSDKMLAutoInitialize>true</WindowsAppSDKMLAutoInitialize>
+  </PropertyGroup>
+
+  <!-- Determine deployment mode based on WindowsAppSdkFoundation presence -->
+  <PropertyGroup Condition="'$(WindowsAppSDKMLAutoInitialize)' == 'true'">
+    <WindowsAppSDKMLDeploymentMode Condition="'$(WindowsAppSDKMLPassthroughOnnxRuntime)' == 'true'">Passthrough</WindowsAppSDKMLDeploymentMode>
+    <WindowsAppSDKMLDeploymentMode Condition="'$(WindowsAppSDKMLPassthroughOnnxRuntime)' != 'true' and ('$(WindowsAppSDKSelfContained)' == 'true' or '$(MicrosoftWindowsAppSDKPackageDir)' == '')">SelfContained</WindowsAppSDKMLDeploymentMode>
+    <!-- Framework mode when WinAppSDK Runtime is present -->
+    <WindowsAppSDKMLDeploymentMode Condition="'$(WindowsAppSDKMLPassthroughOnnxRuntime)' != 'true' and '$(WindowsAppSDKSelfContained)' != 'true' and '$(MicrosoftWindowsAppSDKPackageDir)' != ''">Framework</WindowsAppSDKMLDeploymentMode>
+  </PropertyGroup>
+
+  <!-- Validate mutually exclusive properties -->
+  <PropertyGroup Condition="'$(WindowsAppSDKMLAutoInitialize)' == 'true'">
+    <BeforeClCompileTargets>$(BeforeClCompileTargets);ValidateWindowsMLDeploymentMode</BeforeClCompileTargets>
+  </PropertyGroup>
+
+  <Target Name="ValidateWindowsMLDeploymentMode">
+    <Message Text="WindowsAppSDKMLDeploymentMode=$(WindowsAppSDKMLDeploymentMode)" Importance="high" />
+    <Error Text="WindowsAppSDKSelfContained and WindowsAppSDKMLPassthroughOnnxRuntime cannot both be true."
+           Condition="'$(WindowsAppSDKSelfContained)' == 'true' and '$(WindowsAppSDKMLPassthroughOnnxRuntime)' == 'true'" />
+  </Target>
+
+  <!-- Include auto-initializer based on deployment mode -->
+  <PropertyGroup Condition="'$(WindowsAppSDKMLDeploymentMode)' == 'Framework'">
+    <BeforeClCompileTargets>$(BeforeClCompileTargets);WindowsMLAutoInitializer</BeforeClCompileTargets>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(WindowsAppSDKMLDeploymentMode)' == 'SelfContained'">
+    <BeforeClCompileTargets>$(BeforeClCompileTargets);WindowsMLAutoInitializerSelfContained</BeforeClCompileTargets>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(WindowsAppSDKMLDeploymentMode)' == 'Passthrough'">
+    <BeforeClCompileTargets>$(BeforeClCompileTargets);WindowsMLAutoInitializerPassthrough</BeforeClCompileTargets>
+  </PropertyGroup>
+
+  <!-- Preprocessor definition when auto-initialization is disabled -->
+  <ItemDefinitionGroup Condition="'$(WindowsAppSDKMLAutoInitialize)' != 'true'">
+    <ClCompile>
+      <PreprocessorDefinitions>MICROSOFT_WINDOWSAPPSDK_ML_DISABLE_AUTOINITIALIZE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+
+  <!-- Framework-dependent mode: Use the original auto-initializer -->
+  <Target Name="WindowsMLAutoInitializer" Condition="'$(WindowsAppSDKMLDeploymentMode)' == 'Framework'">
+    <ItemGroup>
+      <ClCompile Include="$(MSBuildThisFileDirectory)..\..\include\WindowsMLAutoInitializer.cpp">
+        <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      </ClCompile>
+    </ItemGroup>
+  </Target>
+
+  <!-- Self-contained mode: Use the self-contained auto-initializer -->
+  <Target Name="WindowsMLAutoInitializerSelfContained" Condition="'$(WindowsAppSDKMLDeploymentMode)' == 'SelfContained'">
+    <ItemGroup>
+      <ClCompile Include="$(MSBuildThisFileDirectory)..\..\include\WindowsMLAutoInitializer.SelfContained.cpp">
+        <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      </ClCompile>
+    </ItemGroup>
+  </Target>
+
+  <!-- Passthrough mode: Use the passthrough auto-initializer -->
+  <Target Name="WindowsMLAutoInitializerPassthrough" Condition="'$(WindowsAppSDKMLDeploymentMode)' == 'Passthrough'">
+    <ItemGroup>
+      <ClCompile Include="$(MSBuildThisFileDirectory)..\..\include\WindowsMLAutoInitializer.Passthrough.cpp">
+        <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      </ClCompile>
+    </ItemGroup>
+  </Target>
+
+  <!-- Suppress NuGet PackageReference automatic native asset copy from runtimes/.
+       ResolveNuGetPackageAssets populates ReferenceCopyLocalPaths which _CopyFilesMarkedCopyLocal then copies.
+       All deployment modes suppress NuGet auto-copy here. DLL copy-to-output for SelfContained mode
+       is handled by Microsoft.Windows.AI.MachineLearning targets via explicit <None> items.
+       Must run after ResolveNuGetPackageAssets to remove items before they are copied. -->
+  <Target Name="_SuppressWindowsMLNativeCopyLocalNative"
+          AfterTargets="ResolveNuGetPackageAssets"
+          BeforeTargets="_CopyFilesMarkedCopyLocal">
+    <ItemGroup>
+      <ReferenceCopyLocalPaths Remove="@(ReferenceCopyLocalPaths)" Condition="'%(ReferenceCopyLocalPaths.NuGetPackageId)' == 'Microsoft.Windows.AI.MachineLearning'" />
+    </ItemGroup>
+  </Target>
+
+  <Target Name="_ValidateWindowsAppSDKMLAIMLPackageVersionNative"
+          AfterTargets="ResolveNuGetPackageAssets"
+          BeforeTargets="_SuppressWindowsMLNativeCopyLocalNative"
+          Condition="'$(MicrosoftWindowsAppSDKPackageDir)' != '' and '$(_WindowsAIMachineLearningPackageVersion)' != ''">
+    <PropertyGroup>
+      <_WindowsAppSDKMLResolvedAIMLPackageVersion>$(_WindowsAIMachineLearningPackageVersion)</_WindowsAppSDKMLResolvedAIMLPackageVersion>
+    </PropertyGroup>
+    <Error Condition="'$(_WindowsAppSDKMLResolvedAIMLPackageVersion)' != '$(_WindowsAppSDKMLExpectedAIMLPackageVersion)'"
+           Text="Microsoft.WindowsAppSDK.ML used with Microsoft.WindowsAppSDK.Runtime requires Microsoft.Windows.AI.MachineLearning version $(_WindowsAppSDKMLExpectedAIMLPackageVersion), but version $(_WindowsAppSDKMLResolvedAIMLPackageVersion) was resolved. Update the Microsoft.Windows.AI.MachineLearning package reference to version $(_WindowsAppSDKMLExpectedAIMLPackageVersion)." />
+  </Target>
+
+  <!-- Verify all transitive NuGet dependencies are referenced in packages.config.
+       PackageReference projects handle transitives automatically; this only applies to packages.config.
+       Suppress by setting WindowsAppSDKMLVerifyTransitiveDependencies=false in your project. -->
+  <Target Name="WindowsAppSDKMLVerifyTransitiveDependencies"
+          Condition="'$(WindowsAppSDKMLVerifyTransitiveDependencies)' != 'false'">
+    <PropertyGroup>
+      <_WindowsMLPackagesConfig>$([MSBuild]::NormalizePath($(MSBuildProjectDirectory), "packages.config"))</_WindowsMLPackagesConfig>
+      <_WindowsMLPackageDir>$([MSBuild]::NormalizePath($(MSBuildThisFileDirectory), "..\..\"))</_WindowsMLPackageDir>
+    </PropertyGroup>
+    <ItemGroup>
+      <_WindowsMLNupkg Include="$(_WindowsMLPackageDir)*.nupkg" />
+    </ItemGroup>
+    <GetWindowsMLUnreferencedDependencies
+        PackagesConfig="$(_WindowsMLPackagesConfig)"
+        WindowsMLNupkg="@(_WindowsMLNupkg)">
+      <Output ItemName="_WindowsMLUnreferencedDeps" TaskParameter="UnreferencedDependencies" />
+    </GetWindowsMLUnreferencedDependencies>
+    <Error Condition="'@(_WindowsMLUnreferencedDeps)' != ''"
+           Text="No references were found for these Microsoft.WindowsAppSDK.ML transitive dependencies, which may cause build or runtime errors:
+    @(_WindowsMLUnreferencedDeps->'%(Identity)', ', ')
+Please update your package references to ensure all dependencies are included,
+or suppress this error by setting WindowsAppSDKMLVerifyTransitiveDependencies = false in your project." />
+  </Target>
+
+  <UsingTask TaskName="GetWindowsMLUnreferencedDependencies"
+             TaskFactory="RoslynCodeTaskFactory"
+             AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll">
+    <ParameterGroup>
+      <PackagesConfig ParameterType="System.String" Required="true" />
+      <WindowsMLNupkg ParameterType="System.String" Required="true" />
+      <UnreferencedDependencies ParameterType="Microsoft.Build.Framework.ITaskItem[]" Output="true" />
+    </ParameterGroup>
+    <Task>
+      <Using Namespace="System.IO.Compression" />
+      <Code Type="Fragment" Language="cs">
+        <![CDATA[
+// If packages.config or nupkg can't be found, assume a custom configuration and skip the check
+if (!File.Exists(PackagesConfig) || !File.Exists(WindowsMLNupkg))
+{
+    return true;
+}
+
+// Parse the packages.config for the list of referenced packages
+var config = System.Xml.Linq.XDocument.Load(PackagesConfig);
+var referencedPackages = (from pkg in config.Descendants("package")
+    select pkg.Attribute("id").Value);
+
+// Extract the nuspec from the nupkg
+var nupkg = ZipFile.OpenRead(WindowsMLNupkg);
+var nuspecEntry = (from entry in nupkg.Entries
+    where entry.Name.EndsWith(".nuspec")
+    select entry).First();
+var nuspecFile = Path.GetTempFileName();
+nuspecEntry.ExtractToFile(nuspecFile, true);
+
+// Parse the nuspec and cross-reference with the packages.config to determine unreferenced transitive packages
+var nuspec = System.Xml.Linq.XDocument.Load(nuspecFile);
+var unreferencedPackages = (from dep in nuspec.Descendants(
+        nuspec.Root.GetDefaultNamespace().GetName("dependency"))
+    select dep.Attribute("id").Value)
+    .Except(referencedPackages, StringComparer.OrdinalIgnoreCase).ToList();
+
+if (unreferencedPackages.Count > 0)
+{
+    UnreferencedDependencies = new TaskItem[unreferencedPackages.Count];
+    for (int i = 0; i < unreferencedPackages.Count; i++)
+    {
+        UnreferencedDependencies[i] = new TaskItem(unreferencedPackages[i]);
+    }
+}
+
+File.Delete(nuspecFile);
+]]>
+      </Code>
+    </Task>
+  </UsingTask>
+
+</Project>

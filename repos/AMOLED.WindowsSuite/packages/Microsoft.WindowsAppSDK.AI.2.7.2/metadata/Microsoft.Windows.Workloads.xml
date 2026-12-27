@@ -1,0 +1,21 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) Microsoft Corporation. All rights reserved. -->
+<doc>
+  <assembly>
+    <name>Microsoft.Windows.Workloads</name>
+  </assembly>
+  <members>
+    <member name="T:Microsoft.Windows.Workloads.WorkloadPriority">
+      <summary>Specifies the priority level assigned to a workload.</summary>
+    </member>
+    <member name="F:Microsoft.Windows.Workloads.WorkloadPriority.Undefined">
+      <summary>No priority has been assigned.</summary>
+    </member>
+    <member name="F:Microsoft.Windows.Workloads.WorkloadPriority.Background">
+      <summary>The workload runs with background priority.</summary>
+    </member>
+    <member name="F:Microsoft.Windows.Workloads.WorkloadPriority.Foreground">
+      <summary>The workload runs with foreground priority.</summary>
+    </member>
+  </members>
+</doc>

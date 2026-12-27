@@ -1,0 +1,1 @@
+C:\Users\User\source\repos\AMOLED.WindowsSuite\AMOLED.WindowsSuite\AMOLED.WindowsSuite.vcxproj;x64

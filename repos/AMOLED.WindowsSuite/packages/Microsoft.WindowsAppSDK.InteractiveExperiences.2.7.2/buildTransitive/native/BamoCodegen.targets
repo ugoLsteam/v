@@ -1,0 +1,63 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <!-- Input directory and output directory are required command line args. If the user didn't specify them, assign them their defaults. -->
+        <BamoInputDirectory Condition="'$(BamoInputDirectory)' == ''">$(MSBuildProjectDirectory)</BamoInputDirectory>
+        <BamoOutputDirectory Condition="'$(BamoOutputDirectory)' == ''">$(IntermediateOutputPath)GeneratedFiles\</BamoOutputDirectory>
+
+        <!-- The GenerateTraceLogging and GeneratePrologEpilog command line args will accept 'True', 'true', 'False', and 'false' as valid input. -->
+        <BamoGenerateTraceLogging Condition="'$(BamoGenerateTraceLogging)' == 'True' OR '$(BamoGenerateTraceLogging)' == 'true'">True</BamoGenerateTraceLogging>
+        <BamoGenerateTraceLogging Condition="'$(BamoGenerateTraceLogging)' == 'False' OR '$(BamoGenerateTraceLogging)' == 'false'">False</BamoGenerateTraceLogging>
+        <BamoGeneratePrologEpilog Condition="'$(BamoGeneratePrologEpilog)' == 'True' OR '$(BamoGeneratePrologEpilog)' == 'true'">True</BamoGeneratePrologEpilog>
+        <BamoGeneratePrologEpilog Condition="'$(BamoGeneratePrologEpilog)' == 'False' OR '$(BamoGeneratePrologEpilog)' == 'false'">False</BamoGeneratePrologEpilog>
+
+        <!-- Check to see if the user specified any optional command line args so we can prepare them to be passed to BamoCodegen.exe. -->
+        <BamoTargetName Condition="'$(BamoTargetName)' != ''">/TargetName:$(BamoTargetName)</BamoTargetName>
+        <BamoUniqueTargetNamespace Condition="'$(BamoUniqueTargetNamespace)' != ''">/UniqueTargetNamespace:$(BamoUniqueTargetNamespace)</BamoUniqueTargetNamespace>
+        <BamoGenerateTraceLogging Condition="'$(BamoGenerateTraceLogging)' != ''">/GenerateTraceLogging:$(BamoGenerateTraceLogging)</BamoGenerateTraceLogging>
+        <BamoGeneratePrologEpilog Condition="'$(BamoGeneratePrologEpilog)' != ''">/GeneratePrologEpilog:$(BamoGeneratePrologEpilog)</BamoGeneratePrologEpilog>
+        <BamoPreprocessorSymbol Condition="'$(BamoPreprocessorSymbol)' != ''">/PreprocessorSymbol:$(BamoPreprocessorSymbol)</BamoPreprocessorSymbol>
+
+        <CleanDependsOn>$(CleanDependsOn);BamoCodegenClean</CleanDependsOn>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <!-- All files with the .bamo extension in the input directory are used as input to BamoCodegen.exe. -->
+        <BamoInputFiles Include="$(BamoInputDirectory)\*.bamo"/>
+    </ItemGroup>
+
+    <!-- Add BamoOutputDirectory to the list of directories that are searched for #include'd files. -->
+    <ItemDefinitionGroup>
+        <ClCompile>
+            <AdditionalIncludeDirectories>%(AdditionalIncludeDirectories);$(BamoOutputDirectory)</AdditionalIncludeDirectories>
+        </ClCompile>
+    </ItemDefinitionGroup>
+
+    <!--
+    Target that runs BamoCodegen.exe. It must run before ClCompile because it has to generate the
+    BAMO header files before it can compile the project. If there aren't any .bamo files in the
+    project, assume that the user isn't using BamoCodegen and don't run the target.
+    -->
+    <Target Name="BamoCodegen" BeforeTargets="ClCompile" Condition="'@(BamoInputFiles)' != ''">
+        <PropertyGroup>
+            <BamoInputOutputArgs>/InputFile:@(BamoInputFiles, ' /InputFile:') /OutputDirectory:$(BamoOutputDirectory)</BamoInputOutputArgs>
+            <BamoCommandLineArgs>$(BamoInputOutputArgs) $(BamoTargetName) $(BamoUniqueTargetNamespace) $(BamoGenerateTraceLogging) $(BamoGeneratePrologEpilog) $(BamoPreprocessorSymbol)</BamoCommandLineArgs>
+        </PropertyGroup>
+
+        <Message Text="BamoCodegen.exe $(BamoCommandLineArgs)"/>
+        <Exec Command="$(MSBuildThisFileDirectory)..\..\tools\BamoCodegen\BamoCodegen.exe $(BamoCommandLineArgs)"/>
+    </Target>
+
+    <!-- Target that runs when the project is cleaned. It removes all the generated bamo files in the output directory. -->
+    <Target Name="BamoCodegenClean">
+        <ItemGroup>
+            <!-- Gather the generated files to be deleted. These files end with '.bamo.h'. -->
+            <BamoHeadersToDelete Include="$(BamoOutputDirectory)\*.bamo.h"/>
+        </ItemGroup>
+
+        <!-- Delete the generated files. -->
+        <Delete Condition="'@(BamoHeadersToDelete)' != ''" Files="@(BamoHeadersToDelete)">
+            <Output TaskParameter="DeletedFiles" ItemName="DeletedBamoHeaders"/>
+        </Delete>
+    </Target>
+</Project>

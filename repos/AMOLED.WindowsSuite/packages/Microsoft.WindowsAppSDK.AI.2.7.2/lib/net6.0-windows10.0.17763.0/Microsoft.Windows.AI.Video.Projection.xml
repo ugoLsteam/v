@@ -1,0 +1,80 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) Microsoft Corporation. All rights reserved. -->
+<doc>
+  <assembly>
+    <name>Microsoft.Windows.AI.Video.Projection</name>
+  </assembly>
+  <members>
+    <member name="T:Microsoft.Windows.AI.Video.VideoScalerStatus">
+      <summary>Represents the outcome of a video scaling operation.</summary>
+    </member>
+    <member name="F:Microsoft.Windows.AI.Video.VideoScalerStatus.Success">
+      <summary>The scaling operation completed successfully.</summary>
+    </member>
+    <member name="F:Microsoft.Windows.AI.Video.VideoScalerStatus.InvalidInputFormat">
+      <summary>The input format is not supported.</summary>
+    </member>
+    <member name="F:Microsoft.Windows.AI.Video.VideoScalerStatus.InvalidOutputFormat">
+      <summary>The output format is not supported.</summary>
+    </member>
+    <member name="F:Microsoft.Windows.AI.Video.VideoScalerStatus.InvalidPlaneSize">
+      <summary>The plane size is invalid for the requested operation.</summary>
+    </member>
+    <member name="F:Microsoft.Windows.AI.Video.VideoScalerStatus.InvalidFrameData">
+      <summary>The supplied frame data is invalid.</summary>
+    </member>
+    <member name="F:Microsoft.Windows.AI.Video.VideoScalerStatus.ModelNotAvailable">
+      <summary>The required model is not available.</summary>
+    </member>
+    <member name="F:Microsoft.Windows.AI.Video.VideoScalerStatus.OutOfMemory">
+      <summary>The operation failed because there was not enough memory.</summary>
+    </member>
+    <member name="F:Microsoft.Windows.AI.Video.VideoScalerStatus.Failure">
+      <summary>The operation failed for an unspecified reason.</summary>
+    </member>
+    <member name="T:Microsoft.Windows.AI.Video.VideoScalerResult">
+      <summary>Contains the result of a video scaling operation.</summary>
+    </member>
+    <member name="P:Microsoft.Windows.AI.Video.VideoScalerResult.Status">
+      <summary>Gets the status of the scaling operation.</summary>
+    </member>
+    <member name="T:Microsoft.Windows.AI.Video.VideoScalerOptions">
+      <summary>Specifies options for a video scaling operation.</summary>
+    </member>
+    <member name="M:Microsoft.Windows.AI.Video.VideoScalerOptions.#ctor">
+      <summary>Initializes a new instance of the <c>VideoScalerOptions</c> class.</summary>
+    </member>
+    <member name="P:Microsoft.Windows.AI.Video.VideoScalerOptions.RegionsOfInterest">
+      <summary>Gets the regions of interest that should be prioritized during scaling.</summary>
+    </member>
+    <member name="T:Microsoft.Windows.AI.Video.VideoScaler">
+      <summary>Scales video frames and image buffers.</summary>
+    </member>
+    <member name="M:Microsoft.Windows.AI.Video.VideoScaler.GetReadyState">
+      <summary>Gets the current readiness state for the video scaling feature.</summary>
+      <returns>The readiness state for the feature.</returns>
+    </member>
+    <member name="M:Microsoft.Windows.AI.Video.VideoScaler.EnsureReadyAsync">
+      <summary>Ensures that the video scaling feature is installed and ready to use.</summary>
+      <returns>An asynchronous operation that reports readiness progress and result information.</returns>
+    </member>
+    <member name="M:Microsoft.Windows.AI.Video.VideoScaler.CreateAsync">
+      <summary>Creates a <c>VideoScaler</c>.</summary>
+      <returns>An asynchronous operation that returns the created scaler.</returns>
+    </member>
+    <member name="M:Microsoft.Windows.AI.Video.VideoScaler.Scale(Windows.Graphics.DirectX.Direct3D11.IDirect3DSurface,Windows.Graphics.DirectX.Direct3D11.IDirect3DSurface,Microsoft.Windows.AI.Video.VideoScalerOptions)">
+      <summary>Scales a frame from one Direct3D surface to another.</summary>
+      <param name="input">The input surface.</param>
+      <param name="output">The destination surface.</param>
+      <param name="options">The scaling options.</param>
+      <returns>A <c>VideoScalerResult</c> that describes the operation outcome.</returns>
+    </member>
+    <member name="M:Microsoft.Windows.AI.Video.VideoScaler.ScaleImageBuffer(Microsoft.Graphics.Imaging.ImageBuffer,Microsoft.Graphics.Imaging.ImageBuffer,Microsoft.Windows.AI.Video.VideoScalerOptions)">
+      <summary>Scales an image buffer into another image buffer.</summary>
+      <param name="input">The input image buffer.</param>
+      <param name="output">The destination image buffer.</param>
+      <param name="options">The scaling options.</param>
+      <returns>A <c>VideoScalerResult</c> that describes the operation outcome.</returns>
+    </member>
+  </members>
+</doc>

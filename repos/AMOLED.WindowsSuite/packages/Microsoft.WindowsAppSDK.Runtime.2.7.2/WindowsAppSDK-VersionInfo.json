@@ -1,0 +1,59 @@
+﻿{
+    "Release": {
+        "Major": 2,
+        "Minor": 7,
+        "Patch": 2,
+        "MajorMinor": {
+            "UInt32": 131079,
+            "HexUInt32": "0x00020007"
+        },
+
+        "Channel": "stable",
+
+        "VersionTag": "",
+        "VersionShortTag": "",
+
+        "Formatted": {
+            "VersionTag": "",
+            "VersionShortTag": ""
+        }
+    },
+
+    "Runtime": {
+        "Identity" : {
+            "Publisher" : "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+            "PublisherId" : "8wekyb3d8bbwe"
+        },
+        "Version": {
+            "DotQuadNumber": "2.7.2.0",
+            "UInt16": 562980018323456,
+            "HexUInt16": "0x0002000700020000",
+            "String": "2.7.2.0"
+        },
+        "VersionSingleton": {
+            "String":"8002.7.2.0"
+        },
+        "Packages": {
+            "Framework": {
+                "PackageFamilyName": "Microsoft.WindowsAppRuntime.2_8wekyb3d8bbwe"
+            },
+            "Main": {
+                "PackageFamilyName": "MicrosoftCorporationII.WinAppRuntime.Main.2_8wekyb3d8bbwe"
+            },
+            "Singleton": {
+                "PackageFamilyName": "MicrosoftCorporationII.WinAppRuntime.Singleton_8wekyb3d8bbwe"
+            },
+            "DDLM": {
+                "X86": {
+                    "PackageFamilyName": "Microsoft.WinAppRuntime.DDLM.2.7.2.0-x8_8wekyb3d8bbwe"
+                },
+                "X64": {
+                    "PackageFamilyName": "Microsoft.WinAppRuntime.DDLM.2.7.2.0-x6_8wekyb3d8bbwe"
+                },
+                "Arm64": {
+                    "PackageFamilyName": "Microsoft.WinAppRuntime.DDLM.2.7.2.0-a6_8wekyb3d8bbwe"
+                }
+            }
+        }
+    }
+}

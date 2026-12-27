@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+  Copyright (c) Microsoft Corporation. Licensed under the MIT License
+-->
+<Project ToolVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <FrameworkUdk-Platform Condition="'$(Platform)' == 'AnyCPU'">win10-x64</FrameworkUdk-Platform>
+    <FrameworkUdk-Platform Condition="'$(Platform)' == 'Win32'" >win10-x86</FrameworkUdk-Platform>
+    <FrameworkUdk-Platform Condition="'$(Platform)' != 'AnyCPU' AND '$(Platform)' != 'Win32'">win10-$(Platform)</FrameworkUdk-Platform>
+  </PropertyGroup>
+
+  <ItemGroup
+    Condition="Exists('$(MSBuildThisFileDirectory)..\runtimes\$(FrameworkUdk-Platform)\native\')">
+    <ReferenceCopyLocalPaths Include="$(MSBuildThisFileDirectory)..\runtimes\$(FrameworkUdk-Platform)\native\Microsoft.Internal.FrameworkUdk.dll" />
+  </ItemGroup>
+</Project>
