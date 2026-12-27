@@ -259,6 +259,7 @@ namespace winrt::AMOLED_WindowsSuite::implementation
 
         processList_.Items().Clear();
         processIds_.clear();
+        processNames_.clear();
         HANDLE snapshot = CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0);
         if (snapshot == INVALID_HANDLE_VALUE) {
             processList_.Items().Append(box_value(L"Не удалось получить список процессов."));
@@ -281,6 +282,7 @@ namespace winrt::AMOLED_WindowsSuite::implementation
                 line << entry.szExeFile << L"    PID " << entry.th32ProcessID << L"    " << FormatBytes(workingSet);
                 processList_.Items().Append(box_value(hstring(line.str())));
                 processIds_.push_back(entry.th32ProcessID);
+                processNames_.emplace_back(entry.szExeFile);
             } while (Process32NextW(snapshot, &entry));
         }
         CloseHandle(snapshot);
@@ -433,18 +435,26 @@ namespace winrt::AMOLED_WindowsSuite::implementation
         const auto index = processList_.SelectedIndex();
         if (index < 0 || static_cast<size_t>(index) >= processIds_.size()) co_return;
         const DWORD pid = processIds_[static_cast<size_t>(index)];
+        const std::wstring processName = processNames_[static_cast<size_t>(index)];
+        const wchar_t* protectedNames[] = {
+            L"system", L"registry", L"smss.exe", L"csrss.exe", L"wininit.exe",
+            L"services.exe", L"lsass.exe", L"winlogon.exe", L"svchost.exe",
+            L"fontdrvhost.exe", L"dwm.exe", L"lsm.exe"
+        };
+        const bool protectedProcess = std::any_of(std::begin(protectedNames), std::end(protectedNames),
+            [&processName](wchar_t const* name) { return _wcsicmp(processName.c_str(), name) == 0; });
 
         ContentDialog dialog;
         dialog.XamlRoot(contentHost_.XamlRoot());
         dialog.Title(box_value(L"Завершить процесс?"));
         std::wostringstream message;
-        message << L"PID: " << pid << L"\\nЭто может привести к потере несохранённых данных.";
+        message << processName << L"\\nPID: " << pid << L"\\nЭто может привести к потере несохранённых данных.";
         dialog.Content(box_value(hstring(message.str())));
         dialog.PrimaryButtonText(L"Завершить");
         dialog.CloseButtonText(L"Отмена");
         dialog.DefaultButton(ContentDialogButton::Close);
 
-        if (pid <= 4 || pid == GetCurrentProcessId()) {
+        if (pid <= 4 || pid == GetCurrentProcessId() || protectedProcess) {
             dialog.Title(box_value(L"Операция запрещена"));
             dialog.Content(box_value(L"Системные процессы и само приложение нельзя завершить через этот интерфейс."));
             dialog.PrimaryButtonText(L"");
@@ -458,7 +468,6 @@ namespace winrt::AMOLED_WindowsSuite::implementation
 
         HANDLE process = OpenProcess(PROCESS_TERMINATE | SYNCHRONIZE, FALSE, pid);
         if (!process) {
-            const DWORD error = GetLastError();
             ContentDialog errorDialog;
             errorDialog.XamlRoot(contentHost_.XamlRoot());
             errorDialog.Title(box_value(L"Не удалось открыть процесс"));
