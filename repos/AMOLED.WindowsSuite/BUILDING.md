@@ -32,8 +32,10 @@ If the solution file format is not supported by your Visual Studio installation,
 - AMOLED dark dashboard and page navigation.
 - CPU load sampled with `GetSystemTimes`.
 - Physical memory usage from `GlobalMemoryStatusEx`.
+- Automatic CPU/RAM refresh and process-list selection preservation.
 - Process enumeration and working-set readings with Toolhelp and PSAPI.
-- Confirmed process termination for selectable non-protected PIDs.
+- Confirmed process termination for selectable non-protected PIDs, with a critical-process denylist.
+- GPU adapter name and dedicated VRAM capacity via DXGI (not live utilization).
 - File and folder browsing with direct path navigation.
 - Opening selected files using the Windows shell.
 - Links to Windows display and personalization settings.
