@@ -1,0 +1,40 @@
+# AMOLED.WindowsSuite — build guide
+
+## Requirements
+
+- Windows 11
+- Visual Studio 2026 or Visual Studio 2022 with the **Desktop development with C++** workload
+- MSVC v143 (VS 2022) or v145 (VS 2026)
+- Windows 11 SDK
+- WinUI application development components
+- NuGet package restore enabled
+
+## Build in Visual Studio
+
+1. Open `repos/AMOLED.WindowsSuite/AMOLED.WindowsSuite.slnx`.
+2. In Configuration Manager select **Debug** or **Release** and **x64**.
+3. Restore NuGet packages if Visual Studio prompts for it.
+4. Select **Build → Build Solution**.
+5. Run the packaged WinUI application from Visual Studio.
+
+If the solution file format is not supported by your Visual Studio installation, open
+`repos/AMOLED.WindowsSuite/AMOLED.WindowsSuite/AMOLED.WindowsSuite.vcxproj` directly.
+
+## Current implementation
+
+- AMOLED dark dashboard and page navigation.
+- CPU load sampled with `GetSystemTimes`.
+- Physical memory usage from `GlobalMemoryStatusEx`.
+- Process enumeration and working-set readings with Toolhelp and PSAPI.
+- Confirmed process termination for selectable non-protected PIDs.
+- File and folder browsing with direct path navigation.
+- Opening selected files using the Windows shell.
+- Links to Windows display and personalization settings.
+
+## Known limitations
+
+- GPU utilization and per-process GPU attribution are not implemented yet.
+- File copy, move, rename, and delete operations are not implemented.
+- Theme controls currently describe the palette; a persistent theme editor is still pending.
+- Build and runtime behavior must be confirmed on a Windows machine. The GitHub workflow
+  attempts Debug and Release x64 builds; its result is the authoritative CI signal.
