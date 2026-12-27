@@ -191,8 +191,9 @@ namespace winrt::AMOLED_WindowsSuite::implementation
         memory.Children().Append(MakeText(L"ИСПОЛЬЗОВАНИЕ RAM", 11, Rgb(136,136,136), true));
         memoryValue_ = MakeText(L"Сбор данных…", 25, Rgb(255,255,255), true);
         memory.Children().Append(memoryValue_);
-        Grid::SetColumn(MakeCard(memory), 1);
-        metrics.Children().Append(MakeCard(memory));
+        auto memoryCard = MakeCard(memory);
+        Grid::SetColumn(memoryCard, 1);
+        metrics.Children().Append(memoryCard);
         page.Children().Append(metrics);
 
         StackPanel processPanel;
