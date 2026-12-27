@@ -1,0 +1,46 @@
+name: Windows x64 build
+
+on:
+  push:
+    branches:
+      - main
+      - amoled-suite-development
+    paths:
+      - "repos/AMOLED.WindowsSuite/**"
+      - ".github/workflows/windows-build.yml"
+  pull_request:
+    paths:
+      - "repos/AMOLED.WindowsSuite/**"
+      - ".github/workflows/windows-build.yml"
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-2025
+    strategy:
+      fail-fast: false
+      matrix:
+        configuration: [Debug, Release]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Locate MSBuild
+        uses: microsoft/setup-msbuild@v2
+      - name: Restore native NuGet packages
+        shell: pwsh
+        run: |
+          $project = "repos/AMOLED.WindowsSuite/AMOLED.WindowsSuite/AMOLED.WindowsSuite.vcxproj"
+          $packages = "repos/AMOLED.WindowsSuite/packages"
+          nuget restore $project -PackagesDirectory $packages -NonInteractive
+      - name: Build x64
+        shell: pwsh
+        run: |
+          $project = "repos/AMOLED.WindowsSuite/AMOLED.WindowsSuite/AMOLED.WindowsSuite.vcxproj"
+          msbuild $project /m /t:Build `
+            /p:Configuration=${{ matrix.configuration }} `
+            /p:Platform=x64 `
+            /p:PlatformToolset=v143 `
+            /p:LanguageStandard=stdcpp20 `
+            /p:AppxBundle=Never `
+            /p:GenerateAppxPackageOnBuild=false `
+            /verbosity:minimal
