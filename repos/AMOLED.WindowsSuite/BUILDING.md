@@ -13,7 +13,14 @@
 
 1. Open `repos/AMOLED.WindowsSuite/AMOLED.WindowsSuite.slnx`.
 2. In Configuration Manager select **Debug** or **Release** and **x64**.
-3. Restore NuGet packages if Visual Studio prompts for it.
+3. The repository currently includes cached package folders that may contain Git LFS pointer files instead of the original binaries. Before the first build, close Visual Studio, delete `repos/AMOLED.WindowsSuite/packages`, then restore packages from `repos/AMOLED.WindowsSuite/AMOLED.WindowsSuite/packages.config` with NuGet. For example, from the repository root:
+
+   ```powershell
+   Remove-Item .\repos\AMOLED.WindowsSuite\packages -Recurse -Force
+   nuget restore .\repos\AMOLED.WindowsSuite\AMOLED.WindowsSuite\packages.config -PackagesDirectory .\repos\AMOLED.WindowsSuite\packages
+   ```
+
+   Then reopen the solution.
 4. Select **Build → Build Solution**.
 5. Run the packaged WinUI application from Visual Studio.
 
