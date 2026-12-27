@@ -51,7 +51,7 @@ namespace
     {
         Border card;
         card.Background(MakeBrush(17, 17, 17));
-        card.BorderMakeBrush(MakeBrush(37, 37, 37));
+        card.BorderBrush(MakeBrush(37, 37, 37));
         card.BorderThickness(Thickness{ 1 });
         card.CornerRadius(CornerRadius{ 12, 12, 12, 12 });
         card.Padding(Thickness{ 20, 18, 20, 18 });
