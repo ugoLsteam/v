@@ -3,258 +3,35 @@
     x:Class="AMOLED_WindowsSuite.MainWindow"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:local="using:AMOLED_WindowsSuite"
-    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    mc:Ignorable="d"
     Title="AMOLED.WindowsSuite">
-
-    <Grid Background="#050505">
-
+    <Grid x:Name="RootGrid" Background="#050505">
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="245"/>
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
-
-        <!-- SIDEBAR -->
         <Grid Grid.Column="0" Background="#090909">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="*"/>
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
-
             <StackPanel Margin="24,28,20,30" Spacing="8">
-                <TextBlock
-                    Text="AMOLED"
-                    FontSize="25"
-                    FontWeight="Bold"
-                    Foreground="#FFFFFF"/>
-
-                <TextBlock
-                    Text="WINDOWS SUITE"
-                    FontSize="10"
-                    CharacterSpacing="180"
-                    Foreground="#777777"/>
+                <TextBlock Text="AMOLED" FontSize="25" FontWeight="Bold" Foreground="#FFFFFF"/>
+                <TextBlock Text="WINDOWS SUITE" FontSize="10" CharacterSpacing="180" Foreground="#777777"/>
             </StackPanel>
-
             <StackPanel Grid.Row="1" Spacing="7" Margin="12,0">
-
-                <Button Content="⌂   Главная"
-                        HorizontalContentAlignment="Left"
-                        Background="#1B1B1B"
-                        Foreground="White"
-                        CornerRadius="9"
-                        Padding="16,12"/>
-
-                <Button Content="▤   Диспетчер задач"
-                        HorizontalContentAlignment="Left"
-                        Background="Transparent"
-                        Foreground="#AAAAAA"
-                        CornerRadius="9"
-                        Padding="16,12"/>
-
-                <Button Content="⚙   Настройки"
-                        HorizontalContentAlignment="Left"
-                        Background="Transparent"
-                        Foreground="#AAAAAA"
-                        CornerRadius="9"
-                        Padding="16,12"/>
-
-                <Button Content="▣   Проводник"
-                        HorizontalContentAlignment="Left"
-                        Background="Transparent"
-                        Foreground="#AAAAAA"
-                        CornerRadius="9"
-                        Padding="16,12"/>
-
+                <Button x:Name="NavHome" Content="⌂   Главная" HorizontalContentAlignment="Left" Background="#1B1B1B" Foreground="White" CornerRadius="9" Padding="16,12"/>
+                <Button x:Name="NavTasks" Content="▤   Диспетчер задач" HorizontalContentAlignment="Left" Background="Transparent" Foreground="#AAAAAA" CornerRadius="9" Padding="16,12"/>
+                <Button x:Name="NavSettings" Content="⚙   Настройки" HorizontalContentAlignment="Left" Background="Transparent" Foreground="#AAAAAA" CornerRadius="9" Padding="16,12"/>
+                <Button x:Name="NavExplorer" Content="▣   Проводник" HorizontalContentAlignment="Left" Background="Transparent" Foreground="#AAAAAA" CornerRadius="9" Padding="16,12"/>
             </StackPanel>
-
             <StackPanel Grid.Row="2" Margin="24,20,20,25" Spacing="5">
-                <TextBlock Text="AMOLED EDITION"
-                           Foreground="#777777"
-                           FontSize="10"/>
-
-                <TextBlock Text="Version 0.1.0"
-                           Foreground="#555555"
-                           FontSize="11"/>
+                <TextBlock Text="AMOLED EDITION" Foreground="#777777" FontSize="10"/>
+                <TextBlock Text="Version 0.2.0 • Preview" Foreground="#555555" FontSize="11"/>
             </StackPanel>
         </Grid>
-
-        <!-- MAIN CONTENT -->
-        <ScrollViewer Grid.Column="1"
-                      VerticalScrollBarVisibility="Auto">
-
-            <StackPanel Padding="38,35,38,35" Spacing="25">
-
-                <StackPanel Spacing="6">
-                    <TextBlock
-                        Text="Главная"
-                        FontSize="30"
-                        FontWeight="SemiBold"
-                        Foreground="White"/>
-
-                    <TextBlock
-                        Text="Добро пожаловать в AMOLED Windows Suite."
-                        FontSize="14"
-                        Foreground="#888888"/>
-                </StackPanel>
-
-                <Border
-                    Background="#111111"
-                    BorderBrush="#252525"
-                    BorderThickness="1"
-                    CornerRadius="14"
-                    Padding="24">
-
-                    <StackPanel Spacing="12">
-                        <TextBlock
-                            Text="SYSTEM OVERVIEW"
-                            Foreground="#888888"
-                            FontSize="11"
-                            CharacterSpacing="140"/>
-
-                        <TextBlock
-                            Text="Ваша система готова."
-                            Foreground="White"
-                            FontSize="23"
-                            FontWeight="SemiBold"/>
-
-                        <TextBlock
-                            Text="AMOLED Windows Suite успешно запущен."
-                            Foreground="#999999"
-                            FontSize="13"/>
-                    </StackPanel>
-                </Border>
-
-                <TextBlock
-                    Text="Компоненты"
-                    Foreground="White"
-                    FontSize="20"
-                    FontWeight="SemiBold"/>
-
-                <Grid ColumnSpacing="14" RowSpacing="14">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="*"/>
-                    </Grid.ColumnDefinitions>
-
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="145"/>
-                        <RowDefinition Height="145"/>
-                    </Grid.RowDefinitions>
-
-                    <Border Grid.Row="0" Grid.Column="0"
-                            Background="#111111"
-                            BorderBrush="#252525"
-                            BorderThickness="1"
-                            CornerRadius="12"
-                            Padding="20">
-
-                        <StackPanel Spacing="10">
-                            <TextBlock Text="▤"
-                                       FontSize="23"
-                                       Foreground="#BBBBBB"/>
-                            <TextBlock Text="Task Manager"
-                                       FontSize="17"
-                                       Foreground="White"
-                                       FontWeight="SemiBold"/>
-                            <TextBlock Text="Управление процессами"
-                                       FontSize="12"
-                                       Foreground="#888888"/>
-                        </StackPanel>
-                    </Border>
-
-                    <Border Grid.Row="0" Grid.Column="1"
-                            Background="#111111"
-                            BorderBrush="#252525"
-                            BorderThickness="1"
-                            CornerRadius="12"
-                            Padding="20">
-
-                        <StackPanel Spacing="10">
-                            <TextBlock Text="⚙"
-                                       FontSize="23"
-                                       Foreground="#BBBBBB"/>
-                            <TextBlock Text="Settings"
-                                       FontSize="17"
-                                       Foreground="White"
-                                       FontWeight="SemiBold"/>
-                            <TextBlock Text="Настройка системы"
-                                       FontSize="12"
-                                       Foreground="#888888"/>
-                        </StackPanel>
-                    </Border>
-
-                    <Border Grid.Row="1" Grid.Column="0"
-                            Background="#111111"
-                            BorderBrush="#252525"
-                            BorderThickness="1"
-                            CornerRadius="12"
-                            Padding="20">
-
-                        <StackPanel Spacing="10">
-                            <TextBlock Text="▣"
-                                       FontSize="23"
-                                       Foreground="#BBBBBB"/>
-                            <TextBlock Text="Explorer"
-                                       FontSize="17"
-                                       Foreground="White"
-                                       FontWeight="SemiBold"/>
-                            <TextBlock Text="Файловый менеджер"
-                                       FontSize="12"
-                                       Foreground="#888888"/>
-                        </StackPanel>
-                    </Border>
-
-                    <Border Grid.Row="1" Grid.Column="1"
-                            Background="#111111"
-                            BorderBrush="#252525"
-                            BorderThickness="1"
-                            CornerRadius="12"
-                            Padding="20">
-
-                        <StackPanel Spacing="10">
-                            <TextBlock Text="◈"
-                                       FontSize="23"
-                                       Foreground="#BBBBBB"/>
-                            <TextBlock Text="Appearance"
-                                       FontSize="17"
-                                       Foreground="White"
-                                       FontWeight="SemiBold"/>
-                            <TextBlock Text="Темы и оформление"
-                                       FontSize="12"
-                                       Foreground="#888888"/>
-                        </StackPanel>
-                    </Border>
-                </Grid>
-
-                <Border
-                    Background="#0B0B0B"
-                    BorderBrush="#222222"
-                    BorderThickness="1"
-                    CornerRadius="12"
-                    Padding="18">
-
-                    <StackPanel Spacing="6">
-                        <TextBlock Text="DEVELOPMENT STATUS"
-                                   Foreground="#888888"
-                                   FontSize="10"
-                                   CharacterSpacing="130"/>
-
-                        <TextBlock Text="Core initialized"
-                                   Foreground="#E0E0E0"
-                                   FontSize="14"/>
-
-                        <TextBlock Text="WinUI 3 • C++ • Windows 11"
-                                   Foreground="#777777"
-                                   FontSize="12"/>
-                    </StackPanel>
-                </Border>
-
-            </StackPanel>
+        <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">
+            <ContentControl x:Name="ContentHost"/>
         </ScrollViewer>
-
     </Grid>
 </Window>
-
