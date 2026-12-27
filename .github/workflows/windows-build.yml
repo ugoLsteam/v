@@ -31,7 +31,7 @@ jobs:
         run: |
           $project = "repos/AMOLED.WindowsSuite/AMOLED.WindowsSuite/AMOLED.WindowsSuite.vcxproj"
           $packages = "repos/AMOLED.WindowsSuite/packages"
-          nuget restore $project -PackagesDirectory $packages -NonInteractive
+          nuget restore "repos/AMOLED.WindowsSuite/AMOLED.WindowsSuite/packages.config" -PackagesDirectory $packages -NonInteractive
       - name: Build x64
         shell: pwsh
         run: |
@@ -44,4 +44,5 @@ jobs:
             /p:AppxBundle=Never `
             /p:GenerateAppxPackageOnBuild=false `
             /p:WindowsAppSDKMLVerifyTransitiveDependencies=false `
+            /p:WindowsAppSDKVerifyTransitiveDependencies=false `
             /verbosity:minimal
