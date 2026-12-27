@@ -301,6 +301,7 @@ namespace winrt::AMOLED_WindowsSuite::implementation
         processList_.Items().Clear();
         processIds_.clear();
         processNames_.clear();
+        processCreationTimes_.clear();
         HANDLE snapshot = CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0);
         if (snapshot == INVALID_HANDLE_VALUE) {
             processList_.Items().Append(box_value(L"Не удалось получить список процессов."));
@@ -312,11 +313,17 @@ namespace winrt::AMOLED_WindowsSuite::implementation
         if (Process32FirstW(snapshot, &entry)) {
             do {
                 ULONGLONG workingSet = 0;
+                ULONGLONG creationTime = 0;
                 HANDLE process = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION | PROCESS_VM_READ, FALSE, entry.th32ProcessID);
                 if (process) {
                     PROCESS_MEMORY_COUNTERS_EX counters{};
                     if (GetProcessMemoryInfo(process, reinterpret_cast<PROCESS_MEMORY_COUNTERS*>(&counters), sizeof(counters)))
                         workingSet = counters.WorkingSetSize;
+
+                    FILETIME created{}, exited{}, kernel{}, user{};
+                    if (GetProcessTimes(process, &created, &exited, &kernel, &user))
+                        creationTime = FileTimeValue(created);
+
                     CloseHandle(process);
                 }
                 std::wostringstream line;
@@ -324,6 +331,7 @@ namespace winrt::AMOLED_WindowsSuite::implementation
                 processList_.Items().Append(box_value(hstring(line.str())));
                 processIds_.push_back(entry.th32ProcessID);
                 processNames_.emplace_back(entry.szExeFile);
+                processCreationTimes_.push_back(creationTime);
             } while (Process32NextW(snapshot, &entry));
         }
         CloseHandle(snapshot);
@@ -480,13 +488,33 @@ namespace winrt::AMOLED_WindowsSuite::implementation
         ShellExecuteW(nullptr, L"open", selected.c_str(), nullptr, nullptr, SW_SHOWNORMAL);
     }
 
+    winrt::fire_and_forget MainWindow::ShowNoticeAsync(hstring title, hstring message)
+    {
+        auto lifetime = get_strong();
+        ContentDialog notice;
+        notice.XamlRoot(contentHost_.XamlRoot());
+        notice.Title(box_value(title));
+        notice.Content(box_value(message));
+        notice.CloseButtonText(L"Понятно");
+        co_await notice.ShowAsync();
+    }
+
     winrt::fire_and_forget MainWindow::OnTerminateClick(IInspectable const&, RoutedEventArgs const&)
     {
         auto lifetime = get_strong();
         const auto index = processList_.SelectedIndex();
-        if (index < 0 || static_cast<size_t>(index) >= processIds_.size()) co_return;
-        const DWORD pid = processIds_[static_cast<size_t>(index)];
-        const std::wstring processName = processNames_[static_cast<size_t>(index)];
+        if (index < 0 ||
+            static_cast<size_t>(index) >= processIds_.size() ||
+            static_cast<size_t>(index) >= processNames_.size() ||
+            static_cast<size_t>(index) >= processCreationTimes_.size()) {
+            co_return;
+        }
+
+        const size_t selectedIndex = static_cast<size_t>(index);
+        const DWORD pid = processIds_[selectedIndex];
+        const std::wstring processName = processNames_[selectedIndex];
+        const ULONGLONG selectedCreationTime = processCreationTimes_[selectedIndex];
+
         const wchar_t* protectedNames[] = {
             L"system", L"registry", L"smss.exe", L"csrss.exe", L"wininit.exe",
             L"services.exe", L"lsass.exe", L"winlogon.exe", L"svchost.exe",
@@ -495,49 +523,87 @@ namespace winrt::AMOLED_WindowsSuite::implementation
         const bool protectedProcess = std::any_of(std::begin(protectedNames), std::end(protectedNames),
             [&processName](wchar_t const* name) { return _wcsicmp(processName.c_str(), name) == 0; });
 
+        if (pid <= 4 || pid == GetCurrentProcessId() || protectedProcess) {
+            ShowNoticeAsync(L"Операция запрещена",
+                L"Системные процессы и само приложение нельзя завершить через этот интерфейс.");
+            co_return;
+        }
+
+        if (selectedCreationTime == 0) {
+            ShowNoticeAsync(L"Нельзя безопасно завершить процесс",
+                L"Не удалось получить время создания процесса. Обнови список и попробуй снова.");
+            co_return;
+        }
+
+        HANDLE process = OpenProcess(
+            PROCESS_QUERY_LIMITED_INFORMATION | PROCESS_TERMINATE | SYNCHRONIZE,
+            FALSE, pid);
+        if (!process) {
+            ShowNoticeAsync(L"Не удалось открыть процесс",
+                L"Windows отказала в доступе. Возможно, нужны права администратора или процесс уже завершился.");
+            co_return;
+        }
+
+        FILETIME created{}, exited{}, kernel{}, user{};
+        if (!GetProcessTimes(process, &created, &exited, &kernel, &user) ||
+            FileTimeValue(created) != selectedCreationTime) {
+            CloseHandle(process);
+            ShowNoticeAsync(L"Список процессов устарел",
+                L"Этот PID уже не соответствует выбранному процессу. Обнови список и выбери процесс заново.");
+            co_return;
+        }
+
+        BOOL critical = FALSE;
+        if (!IsProcessCritical(process, &critical) || critical) {
+            CloseHandle(process);
+            ShowNoticeAsync(L"Операция запрещена",
+                L"Windows считает этот процесс критическим либо не удалось проверить его критический статус.");
+            co_return;
+        }
+
+        if (WaitForSingleObject(process, 0) != WAIT_TIMEOUT) {
+            CloseHandle(process);
+            ShowNoticeAsync(L"Процесс уже завершён",
+                L"Выбранный процесс больше не работает. Обнови список процессов.");
+            co_return;
+        }
+
         ContentDialog dialog;
         dialog.XamlRoot(contentHost_.XamlRoot());
         dialog.Title(box_value(L"Завершить процесс?"));
         std::wostringstream message;
-        message << processName << L"\nPID: " << pid << L"\nЭто может привести к потере несохранённых данных.";
+        message << processName << L"\nPID: " << pid
+                << L"\nЭто может привести к потере несохранённых данных.";
         dialog.Content(box_value(hstring(message.str())));
         dialog.PrimaryButtonText(L"Завершить");
         dialog.CloseButtonText(L"Отмена");
         dialog.DefaultButton(ContentDialogButton::Close);
 
-        if (pid <= 4 || pid == GetCurrentProcessId() || protectedProcess) {
-            dialog.Title(box_value(L"Операция запрещена"));
-            dialog.Content(box_value(L"Системные процессы и само приложение нельзя завершить через этот интерфейс."));
-            dialog.PrimaryButtonText(L"");
-            dialog.CloseButtonText(L"Понятно");
-            co_await dialog.ShowAsync();
+        const auto result = co_await dialog.ShowAsync();
+        if (result != ContentDialogResult::Primary) {
+            CloseHandle(process);
             co_return;
         }
 
-        const auto result = co_await dialog.ShowAsync();
-        if (result != ContentDialogResult::Primary) co_return;
-
-        HANDLE process = OpenProcess(PROCESS_TERMINATE | SYNCHRONIZE, FALSE, pid);
-        if (!process) {
-            ContentDialog errorDialog;
-            errorDialog.XamlRoot(contentHost_.XamlRoot());
-            errorDialog.Title(box_value(L"Не удалось открыть процесс"));
-            errorDialog.Content(box_value(L"Windows отказала в доступе. Возможно, нужны права администратора или процесс уже завершился."));
-            errorDialog.CloseButtonText(L"ОК");
-            co_await errorDialog.ShowAsync();
+        if (WaitForSingleObject(process, 0) != WAIT_TIMEOUT) {
+            CloseHandle(process);
+            ShowNoticeAsync(L"Процесс уже завершён",
+                L"Пока было открыто подтверждение, процесс завершился самостоятельно.");
+            RefreshTaskManager();
             co_return;
         }
 
         const BOOL terminated = TerminateProcess(process, 1);
+        const DWORD terminationError = terminated ? ERROR_SUCCESS : GetLastError();
         CloseHandle(process);
+
         if (!terminated) {
-            ContentDialog errorDialog;
-            errorDialog.XamlRoot(contentHost_.XamlRoot());
-            errorDialog.Title(box_value(L"Ошибка завершения"));
-            errorDialog.Content(box_value(L"Windows не смогла завершить процесс."));
-            errorDialog.CloseButtonText(L"ОК");
-            co_await errorDialog.ShowAsync();
+            std::wostringstream errorMessage;
+            errorMessage << L"Windows не смогла завершить процесс. Код ошибки: " << terminationError;
+            ShowNoticeAsync(L"Ошибка завершения", hstring(errorMessage.str()));
+            co_return;
         }
+
         RefreshTaskManager();
     }
 }
