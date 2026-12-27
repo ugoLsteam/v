@@ -1,0 +1,48 @@
+﻿<Application
+    x:Class="AMOLED_WindowsSuite.App"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Dark">
+
+                    <Color x:Key="AMOLEDBackground">#050505</Color>
+                    <Color x:Key="AMOLEDPanel">#0B0B0B</Color>
+                    <Color x:Key="AMOLEDCard">#141414</Color>
+                    <Color x:Key="AMOLEDBorder">#252525</Color>
+                    <Color x:Key="AMOLEDText">#F0F0F0</Color>
+                    <Color x:Key="AMOLEDSecondary">#929292</Color>
+                    <Color x:Key="AMOLEDAccent">#B8B8B8</Color>
+
+                    <SolidColorBrush
+                        x:Key="ApplicationPageBackgroundThemeBrush"
+                        Color="{ThemeResource AMOLEDBackground}"/>
+
+                    <SolidColorBrush
+                        x:Key="AMOLEDPanelBrush"
+                        Color="{ThemeResource AMOLEDPanel}"/>
+
+                    <SolidColorBrush
+                        x:Key="AMOLEDCardBrush"
+                        Color="{ThemeResource AMOLEDCard}"/>
+
+                    <SolidColorBrush
+                        x:Key="AMOLEDBorderBrush"
+                        Color="{ThemeResource AMOLEDBorder}"/>
+
+                    <SolidColorBrush
+                        x:Key="AMOLEDTextBrush"
+                        Color="{ThemeResource AMOLEDText}"/>
+
+                    <SolidColorBrush
+                        x:Key="AMOLEDSecondaryBrush"
+                        Color="{ThemeResource AMOLEDSecondary}"/>
+
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>
+

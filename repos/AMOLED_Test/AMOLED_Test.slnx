@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="AMOLED_Test/AMOLED_Test.vcxproj" Id="a1677f7c-d784-4085-a781-f71a83ea5fe6" />
+</Solution>
