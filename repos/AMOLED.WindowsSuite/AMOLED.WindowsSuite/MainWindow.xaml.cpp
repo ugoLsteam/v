@@ -347,8 +347,8 @@ namespace winrt::AMOLED_WindowsSuite::implementation
         toolbar.Children().Append(makeButton(L"Перейти", [this](IInspectable const&, RoutedEventArgs const&) {
             LoadDirectory(std::filesystem::path(pathInput_.Text().c_str()));
         }));
-        toolbar.Children().Append(makeButton(L"Вверх", { this, &MainWindow::OnExplorerUpClick }));
-        toolbar.Children().Append(makeButton(L"Обновить", { this, &MainWindow::OnExplorerRefreshClick }));
+        toolbar.Children().Append(makeButton(L"Вверх", [this](IInspectable const& sender, RoutedEventArgs const& args) { OnExplorerUpClick(sender, args); }));
+        toolbar.Children().Append(makeButton(L"Обновить", [this](IInspectable const& sender, RoutedEventArgs const& args) { OnExplorerRefreshClick(sender, args); }));
         browser.Children().Append(toolbar);
 
         fileList_ = ListView();
@@ -357,7 +357,7 @@ namespace winrt::AMOLED_WindowsSuite::implementation
         fileList_.SelectionMode(ListViewSelectionMode::Single);
         browser.Children().Append(fileList_);
 
-        browser.Children().Append(makeButton(L"Открыть выбранное", { this, &MainWindow::OnExplorerOpenClick }));
+        browser.Children().Append(makeButton(L"Открыть выбранное", [this](IInspectable const& sender, RoutedEventArgs const& args) { OnExplorerOpenClick(sender, args); }));
         browser.Children().Append(MakeText(L"Файлы открываются стандартным приложением Windows. Удаление и перемещение пока отключены, чтобы исключить случайную потерю данных.", 12, Rgb(145,145,145)));
         page.Children().Append(MakeCard(browser));
         contentHost_.Content(page);
