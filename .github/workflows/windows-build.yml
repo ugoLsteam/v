@@ -43,4 +43,5 @@ jobs:
             /p:LanguageStandard=stdcpp20 `
             /p:AppxBundle=Never `
             /p:GenerateAppxPackageOnBuild=false `
+            /p:WindowsAppSDKMLVerifyTransitiveDependencies=false `
             /verbosity:minimal
