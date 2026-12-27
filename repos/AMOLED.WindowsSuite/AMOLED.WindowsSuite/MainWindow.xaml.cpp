@@ -7,6 +7,7 @@
 #include <windows.h>
 #include <tlhelp32.h>
 #include <psapi.h>
+#include <dxgi1_2.h>
 #include <shellapi.h>
 #include <string>
 #include <sstream>
@@ -17,6 +18,7 @@
 #include <iterator>
 
 #pragma comment(lib, "Psapi.lib")
+#pragma comment(lib, "dxgi.lib")
 
 using namespace winrt;
 using namespace Microsoft::UI::Xaml;
@@ -116,6 +118,34 @@ namespace
         if (!GlobalMemoryStatusEx(&status)) return {};
         return { status.dwMemoryLoad, status.ullTotalPhys - status.ullAvailPhys, status.ullTotalPhys };
     }
+
+    struct GpuInfo { std::wstring name{ L"Не удалось определить адаптер" }; ULONGLONG dedicatedMemory{}; };
+    GpuInfo ReadGpuInfo()
+    {
+        GpuInfo result;
+        IDXGIFactory1* factory = nullptr;
+        if (FAILED(CreateDXGIFactory1(IID_PPV_ARGS(&factory)))) return result;
+
+        ULONGLONG largestMemory = 0;
+        for (UINT index = 0;; ++index) {
+            IDXGIAdapter1* adapter = nullptr;
+            const HRESULT enumResult = factory->EnumAdapters1(index, &adapter);
+            if (enumResult == DXGI_ERROR_NOT_FOUND) break;
+            if (FAILED(enumResult) || !adapter) continue;
+
+            DXGI_ADAPTER_DESC1 description{};
+            if (SUCCEEDED(adapter->GetDesc1(&description)) &&
+                (description.Flags & DXGI_ADAPTER_FLAG_SOFTWARE) == 0 &&
+                description.DedicatedVideoMemory >= largestMemory) {
+                largestMemory = description.DedicatedVideoMemory;
+                result.name = description.Description;
+                result.dedicatedMemory = description.DedicatedVideoMemory;
+            }
+            adapter->Release();
+        }
+        factory->Release();
+        return result;
+    }
 }
 
 namespace winrt::AMOLED_WindowsSuite::implementation
@@ -172,8 +202,12 @@ namespace winrt::AMOLED_WindowsSuite::implementation
         details.Spacing(10);
         details.Children().Append(MakeText(L"Конфигурация", 18, Rgb(255,255,255), true));
         details.Children().Append(MakeText(L"Процессор: Intel Core i5-13400F", 14, Rgb(190,190,190)));
-        details.Children().Append(MakeText(L"Видеокарта: NVIDIA GeForce RTX 4060 Ti 16 GB", 14, Rgb(190,190,190)));
-        details.Children().Append(MakeText(L"Оперативная память: 32 GB", 14, Rgb(190,190,190)));
+        const auto gpu = ReadGpuInfo();
+        const auto memory = ReadMemory();
+        std::wstring gpuLabel = L"Видеокарта: " + gpu.name;
+        if (gpu.dedicatedMemory) gpuLabel += L" • " + FormatBytes(gpu.dedicatedMemory) + L" выделенной памяти";
+        details.Children().Append(MakeText(hstring(gpuLabel), 14, Rgb(190,190,190)));
+        details.Children().Append(MakeText(hstring(L"Оперативная память: " + FormatBytes(memory.total)), 14, Rgb(190,190,190)));
         details.Children().Append(MakeText(L"Экран: 1920 × 1080 • 180 Hz", 14, Rgb(190,190,190)));
         page.Children().Append(MakeCard(details));
 
