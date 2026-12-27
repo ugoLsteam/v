@@ -134,8 +134,11 @@ namespace winrt::AMOLED_WindowsSuite::implementation
         refreshTimer_ = Microsoft::UI::Dispatching::DispatcherQueue::GetForCurrentThread().CreateTimer();
         refreshTimer_.Interval(Windows::Foundation::TimeSpan{ 20'000'000 });
         refreshTimer_.IsRepeating(true);
-        refreshTimer_.Tick([this](auto&&, auto&&) {
-            if (currentPage_ == L"tasks") RefreshTaskManager();
+        auto weakThis = get_weak();
+        refreshTimer_.Tick([weakThis](auto&&, auto&&) {
+            if (auto self = weakThis.get()) {
+                if (self->currentPage_ == L"tasks") self->RefreshTaskManager();
+            }
         });
         refreshTimer_.Start();
     }
