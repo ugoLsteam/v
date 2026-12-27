@@ -20,6 +20,7 @@ namespace winrt::AMOLED_WindowsSuite::implementation
         void ShowSettings();
         void ShowExplorer();
         void RefreshTaskManager();
+        winrt::fire_and_forget ShowNoticeAsync(winrt::hstring title, winrt::hstring message);
         winrt::fire_and_forget OnTerminateClick(winrt::Windows::Foundation::IInspectable const&, Microsoft::UI::Xaml::RoutedEventArgs const&);
         void LoadDirectory(std::filesystem::path const& path);
         void OpenSelectedEntry();
@@ -39,6 +40,7 @@ namespace winrt::AMOLED_WindowsSuite::implementation
         Microsoft::UI::Xaml::Controls::ListView processList_{ nullptr };
         std::vector<DWORD> processIds_;
         std::vector<std::wstring> processNames_;
+        std::vector<ULONGLONG> processCreationTimes_;
         std::vector<std::filesystem::path> explorerEntries_;
         std::filesystem::path currentDirectory_;
         Microsoft::UI::Xaml::Controls::ListView fileList_{ nullptr };
