@@ -1,6 +1,7 @@
 #pragma once
 #include "MainWindow.g.h"
 #include <vector>
+#include <string>
 #include <filesystem>
 #include <windows.h>
 #include <winrt/Microsoft.UI.Dispatching.h>
