@@ -31,6 +31,7 @@ jobs:
         run: |
           $project = "repos/AMOLED.WindowsSuite/AMOLED.WindowsSuite/AMOLED.WindowsSuite.vcxproj"
           $packages = "repos/AMOLED.WindowsSuite/packages"
+          if (Test-Path $packages) { Remove-Item -Recurse -Force $packages }
           nuget restore "repos/AMOLED.WindowsSuite/AMOLED.WindowsSuite/packages.config" -PackagesDirectory $packages -NonInteractive
       - name: Build x64
         shell: pwsh
