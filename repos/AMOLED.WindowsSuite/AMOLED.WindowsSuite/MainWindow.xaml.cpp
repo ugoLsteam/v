@@ -19,6 +19,7 @@
 
 #pragma comment(lib, "Psapi.lib")
 #pragma comment(lib, "dxgi.lib")
+#pragma comment(lib, "Shell32.lib")
 
 using namespace winrt;
 using namespace Microsoft::UI::Xaml;
