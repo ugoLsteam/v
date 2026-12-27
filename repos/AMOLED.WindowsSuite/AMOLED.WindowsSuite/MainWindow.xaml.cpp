@@ -487,7 +487,7 @@ namespace winrt::AMOLED_WindowsSuite::implementation
         dialog.XamlRoot(contentHost_.XamlRoot());
         dialog.Title(box_value(L"Завершить процесс?"));
         std::wostringstream message;
-        message << processName << L"\\nPID: " << pid << L"\\nЭто может привести к потере несохранённых данных.";
+        message << processName << L"\nPID: " << pid << L"\nЭто может привести к потере несохранённых данных.";
         dialog.Content(box_value(hstring(message.str())));
         dialog.PrimaryButtonText(L"Завершить");
         dialog.CloseButtonText(L"Отмена");
