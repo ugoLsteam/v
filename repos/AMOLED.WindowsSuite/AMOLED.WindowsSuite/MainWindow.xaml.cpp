@@ -12,6 +12,8 @@
 #include <sstream>
 #include <iomanip>
 #include <algorithm>
+#include <filesystem>
+#include <system_error>
 
 #pragma comment(lib, "Psapi.lib")
 
@@ -128,6 +130,14 @@ namespace winrt::AMOLED_WindowsSuite::implementation
         root.FindName(L"NavExplorer").as<Button>().Click({ this, &MainWindow::OnExplorerClick });
 
         ShowHome();
+
+        refreshTimer_ = Microsoft::UI::Dispatching::DispatcherQueue::GetForCurrentThread().CreateTimer();
+        refreshTimer_.Interval(Windows::Foundation::TimeSpan{ 20'000'000 });
+        refreshTimer_.IsRepeating(true);
+        refreshTimer_.Tick([this](auto&&, auto&&) {
+            if (currentPage_ == L"tasks") RefreshTaskManager();
+        });
+        refreshTimer_.Start();
     }
 
     void MainWindow::Navigate(hstring const& page)
@@ -213,7 +223,17 @@ namespace winrt::AMOLED_WindowsSuite::implementation
         refresh.Padding(Thickness{ 16,10,16,10 });
         refresh.Click([this](IInspectable const&, RoutedEventArgs const&) { RefreshTaskManager(); });
         processPanel.Children().Append(refresh);
-        processPanel.Children().Append(MakeText(L"Завершение процессов добавлю с подтверждением в следующем этапе; системные процессы не должны закрываться случайно.", 12, Rgb(135,135,135)));
+
+        Button terminate;
+        terminate.Content(box_value(L"Завершить выбранный процесс"));
+        terminate.HorizontalAlignment(HorizontalAlignment::Left);
+        terminate.Background(Brush(75, 29, 29));
+        terminate.Foreground(Brush(255, 235, 235));
+        terminate.CornerRadius(CornerRadius{ 8,8,8,8 });
+        terminate.Padding(Thickness{ 16,10,16,10 });
+        terminate.Click({ this, &MainWindow::OnTerminateClick });
+        processPanel.Children().Append(terminate);
+        processPanel.Children().Append(MakeText(L"Системные процессы и сам AMOLED.WindowsSuite защищены от завершения через эту кнопку. Для остальных процессов будет показано подтверждение.", 12, Rgb(135,135,135)));
         page.Children().Append(MakeCard(processPanel));
         contentHost_.Content(page);
         RefreshTaskManager();
@@ -296,35 +316,165 @@ namespace winrt::AMOLED_WindowsSuite::implementation
 
     void MainWindow::ShowExplorer()
     {
-        auto page = MakePage(L"Проводник", L"Обзор доступных томов и свободного места. Пока режим только для просмотра.");
-        StackPanel drives;
-        drives.Spacing(10);
-        drives.Children().Append(MakeText(L"Диски", 18, Rgb(255,255,255), true));
+        auto page = MakePage(L"Проводник", L"Просмотр дисков, переход по папкам и открытие файлов.");
+        StackPanel browser;
+        browser.Spacing(12);
 
-        const DWORD mask = GetLogicalDrives();
-        if (mask == 0) {
-            drives.Children().Append(MakeText(L"Не удалось получить список дисков.", 13, Rgb(210,120,120)));
-        } else {
-            for (wchar_t letter = L'A'; letter <= L'Z'; ++letter) {
-                if ((mask & (1u << (letter - L'A'))) == 0) continue;
-                std::wstring root{ letter, L':', L'\\', L'\0' };
-                ULARGE_INTEGER available{}, total{}, free{};
-                std::wostringstream line;
-                line << letter << L":\\";
-                if (GetDiskFreeSpaceExW(root.c_str(), &available, &total, &free))
-                    line << L"    " << FormatBytes(available.QuadPart) << L" свободно из " << FormatBytes(total.QuadPart);
-                else
-                    line << L"    сведения о месте недоступны";
-                drives.Children().Append(MakeCard(MakeText(line.str(), 14, Rgb(210,210,210))));
-            }
+        StackPanel toolbar;
+        toolbar.Orientation(Orientation::Horizontal);
+        toolbar.Spacing(8);
+        pathInput_ = TextBox();
+        pathInput_.Width(520);
+        pathInput_.PlaceholderText(L"Путь к папке, например C:\\");
+        toolbar.Children().Append(pathInput_);
+
+        auto makeButton = [](hstring const& label, auto handler) {
+            Button button;
+            button.Content(box_value(label));
+            button.Background(Brush(36,36,36));
+            button.Foreground(Brush(245,245,245));
+            button.CornerRadius(CornerRadius{ 8,8,8,8 });
+            button.Padding(Thickness{ 12,8,12,8 });
+            button.Click(handler);
+            return button;
+        };
+        toolbar.Children().Append(makeButton(L"Перейти", [this](IInspectable const&, RoutedEventArgs const&) {
+            LoadDirectory(std::filesystem::path(pathInput_.Text().c_str()));
+        }));
+        toolbar.Children().Append(makeButton(L"Вверх", { this, &MainWindow::OnExplorerUpClick }));
+        toolbar.Children().Append(makeButton(L"Обновить", { this, &MainWindow::OnExplorerRefreshClick }));
+        browser.Children().Append(toolbar);
+
+        fileList_ = ListView();
+        fileList_.MinHeight(360);
+        fileList_.MaxHeight(560);
+        fileList_.SelectionMode(ListViewSelectionMode::Single);
+        browser.Children().Append(fileList_);
+
+        browser.Children().Append(makeButton(L"Открыть выбранное", { this, &MainWindow::OnExplorerOpenClick }));
+        browser.Children().Append(MakeText(L"Файлы открываются стандартным приложением Windows. Удаление и перемещение пока отключены, чтобы исключить случайную потерю данных.", 12, Rgb(145,145,145)));
+        page.Children().Append(MakeCard(browser));
+        contentHost_.Content(page);
+
+        if (currentDirectory_.empty()) currentDirectory_ = std::filesystem::current_path();
+        LoadDirectory(currentDirectory_);
+    }
+
+    void MainWindow::OnExplorerOpenClick(IInspectable const&, RoutedEventArgs const&) { OpenSelectedEntry(); }
+    void MainWindow::OnExplorerUpClick(IInspectable const&, RoutedEventArgs const&)
+    {
+        if (!currentDirectory_.empty() && currentDirectory_.has_parent_path())
+            LoadDirectory(currentDirectory_.parent_path());
+    }
+    void MainWindow::OnExplorerRefreshClick(IInspectable const&, RoutedEventArgs const&) { LoadDirectory(currentDirectory_); }
+
+    void MainWindow::LoadDirectory(std::filesystem::path const& path)
+    {
+        if (!fileList_ || path.empty()) return;
+        std::error_code ec;
+        auto absolute = std::filesystem::weakly_canonical(path, ec);
+        if (ec || !std::filesystem::exists(absolute, ec) || !std::filesystem::is_directory(absolute, ec)) {
+            fileList_.Items().Clear();
+            fileList_.Items().Append(box_value(L"Папка не найдена или доступ запрещён."));
+            return;
         }
 
-        page.Children().Append(MakeCard(drives));
-        StackPanel note;
-        note.Spacing(8);
-        note.Children().Append(MakeText(L"Безопасность", 17, Rgb(255,255,255), true));
-        note.Children().Append(MakeText(L"На этом этапе проводник не изменяет файлы. Навигацию по папкам, копирование, перемещение и удаление подключим после базового просмотра и проверок подтверждения.", 13, Rgb(155,155,155)));
-        page.Children().Append(MakeCard(note));
-        contentHost_.Content(page);
+        currentDirectory_ = absolute;
+        pathInput_.Text(hstring(currentDirectory_.wstring()));
+        fileList_.Items().Clear();
+        explorerEntries_.clear();
+
+        std::vector<std::filesystem::directory_entry> entries;
+        for (std::filesystem::directory_iterator it(currentDirectory_, std::filesystem::directory_options::skip_permission_denied, ec), end;
+             !ec && it != end; it.increment(ec)) {
+            entries.push_back(*it);
+        }
+        std::sort(entries.begin(), entries.end(), [](auto const& a, auto const& b) {
+            std::error_code ea, eb;
+            const bool da = a.is_directory(ea), db = b.is_directory(eb);
+            if (da != db) return da > db;
+            return a.path().filename().wstring() < b.path().filename().wstring();
+        });
+
+        for (auto const& entry : entries) {
+            std::error_code itemError;
+            const bool directory = entry.is_directory(itemError);
+            std::wstring label = directory ? L"[ПАПКА]  " : L"[ФАЙЛ]    ";
+            label += entry.path().filename().wstring();
+            if (!directory) {
+                const auto size = entry.file_size(itemError);
+                if (!itemError) label += L"    " + FormatBytes(size);
+            }
+            fileList_.Items().Append(box_value(hstring(label)));
+            explorerEntries_.push_back(entry.path());
+        }
+        if (ec) fileList_.Items().Append(box_value(L"Часть содержимого недоступна из-за ограничений доступа."));
+    }
+
+    void MainWindow::OpenSelectedEntry()
+    {
+        const auto index = fileList_.SelectedIndex();
+        if (index < 0 || static_cast<size_t>(index) >= explorerEntries_.size()) return;
+        const auto selected = explorerEntries_[static_cast<size_t>(index)];
+        std::error_code ec;
+        if (std::filesystem::is_directory(selected, ec)) {
+            LoadDirectory(selected);
+            return;
+        }
+        ShellExecuteW(nullptr, L"open", selected.c_str(), nullptr, nullptr, SW_SHOWNORMAL);
+    }
+
+    winrt::fire_and_forget MainWindow::OnTerminateClick(IInspectable const&, RoutedEventArgs const&)
+    {
+        auto lifetime = get_strong();
+        const auto index = processList_.SelectedIndex();
+        if (index < 0 || static_cast<size_t>(index) >= processIds_.size()) co_return;
+        const DWORD pid = processIds_[static_cast<size_t>(index)];
+
+        ContentDialog dialog;
+        dialog.XamlRoot(contentHost_.XamlRoot());
+        dialog.Title(box_value(L"Завершить процесс?"));
+        std::wostringstream message;
+        message << L"PID: " << pid << L"\\nЭто может привести к потере несохранённых данных.";
+        dialog.Content(box_value(hstring(message.str())));
+        dialog.PrimaryButtonText(L"Завершить");
+        dialog.CloseButtonText(L"Отмена");
+        dialog.DefaultButton(ContentDialogButton::Close);
+
+        if (pid <= 4 || pid == GetCurrentProcessId()) {
+            dialog.Title(box_value(L"Операция запрещена"));
+            dialog.Content(box_value(L"Системные процессы и само приложение нельзя завершить через этот интерфейс."));
+            dialog.PrimaryButtonText(L"");
+            dialog.CloseButtonText(L"Понятно");
+            co_await dialog.ShowAsync();
+            co_return;
+        }
+
+        const auto result = co_await dialog.ShowAsync();
+        if (result != ContentDialogResult::Primary) co_return;
+
+        HANDLE process = OpenProcess(PROCESS_TERMINATE | SYNCHRONIZE, FALSE, pid);
+        if (!process) {
+            const DWORD error = GetLastError();
+            ContentDialog errorDialog;
+            errorDialog.XamlRoot(contentHost_.XamlRoot());
+            errorDialog.Title(box_value(L"Не удалось открыть процесс"));
+            errorDialog.Content(box_value(L"Windows отказала в доступе. Возможно, нужны права администратора или процесс уже завершился."));
+            errorDialog.CloseButtonText(L"ОК");
+            co_await errorDialog.ShowAsync();
+            co_return;
+        }
+
+        const BOOL terminated = TerminateProcess(process, 1);
+        CloseHandle(process);
+        if (!terminated) {
+            ContentDialog errorDialog;
+            errorDialog.XamlRoot(contentHost_.XamlRoot());
+            errorDialog.Title(box_value(L"Ошибка завершения"));
+            errorDialog.Content(box_value(L"Windows не смогла завершить процесс."));
+            errorDialog.CloseButtonText(L"ОК");
+            co_await errorDialog.ShowAsync();
+        }
+        RefreshTaskManager();
     }
 }
