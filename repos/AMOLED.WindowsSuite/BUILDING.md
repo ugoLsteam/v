@@ -34,7 +34,7 @@ If the solution file format is not supported by your Visual Studio installation,
 - Physical memory usage from `GlobalMemoryStatusEx`.
 - Automatic CPU/RAM refresh and process-list selection preservation.
 - Process enumeration and working-set readings with Toolhelp and PSAPI.
-- Confirmed process termination for selectable non-protected PIDs, with a critical-process denylist.
+- Confirmed process termination with a static denylist, Windows critical-process detection, and creation-time checks that reject stale or reused PIDs.
 - GPU adapter name and dedicated VRAM capacity via DXGI (not live utilization).
 - File and folder browsing with direct path navigation.
 - Opening selected files using the Windows shell.
