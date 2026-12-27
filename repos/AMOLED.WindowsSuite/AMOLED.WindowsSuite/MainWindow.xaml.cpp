@@ -30,7 +30,7 @@ namespace
 {
     Color Rgb(BYTE r, BYTE g, BYTE b) { return Color{ 255, r, g, b }; }
 
-    SolidColorBrush Brush(BYTE r, BYTE g, BYTE b)
+    SolidColorBrush MakeBrush(BYTE r, BYTE g, BYTE b)
     {
         return SolidColorBrush(Rgb(r, g, b));
     }
@@ -50,8 +50,8 @@ namespace
     Border MakeCard(UIElement const& child)
     {
         Border card;
-        card.Background(Brush(17, 17, 17));
-        card.BorderBrush(Brush(37, 37, 37));
+        card.Background(MakeBrush(17, 17, 17));
+        card.BorderMakeBrush(MakeBrush(37, 37, 37));
         card.BorderThickness(Thickness{ 1 });
         card.CornerRadius(CornerRadius{ 12, 12, 12, 12 });
         card.Padding(Thickness{ 20, 18, 20, 18 });
@@ -255,8 +255,8 @@ namespace winrt::AMOLED_WindowsSuite::implementation
         Button refresh;
         refresh.Content(box_value(L"Обновить показатели и список"));
         refresh.HorizontalAlignment(HorizontalAlignment::Left);
-        refresh.Background(Brush(36,36,36));
-        refresh.Foreground(Brush(245,245,245));
+        refresh.Background(MakeBrush(36,36,36));
+        refresh.Foreground(MakeBrush(245,245,245));
         refresh.CornerRadius(CornerRadius{ 8,8,8,8 });
         refresh.Padding(Thickness{ 16,10,16,10 });
         refresh.Click([this](IInspectable const&, RoutedEventArgs const&) { RefreshTaskManager(); });
@@ -265,8 +265,8 @@ namespace winrt::AMOLED_WindowsSuite::implementation
         Button terminate;
         terminate.Content(box_value(L"Завершить выбранный процесс"));
         terminate.HorizontalAlignment(HorizontalAlignment::Left);
-        terminate.Background(Brush(75, 29, 29));
-        terminate.Foreground(Brush(255, 235, 235));
+        terminate.Background(MakeBrush(75, 29, 29));
+        terminate.Foreground(MakeBrush(255, 235, 235));
         terminate.CornerRadius(CornerRadius{ 8,8,8,8 });
         terminate.Padding(Thickness{ 16,10,16,10 });
         terminate.Click({ this, &MainWindow::OnTerminateClick });
@@ -340,8 +340,8 @@ namespace winrt::AMOLED_WindowsSuite::implementation
             Button button;
             button.Content(box_value(caption));
             button.HorizontalAlignment(HorizontalAlignment::Left);
-            button.Background(Brush(36,36,36));
-            button.Foreground(Brush(245,245,245));
+            button.Background(MakeBrush(36,36,36));
+            button.Foreground(MakeBrush(245,245,245));
             button.CornerRadius(CornerRadius{ 8,8,8,8 });
             button.Padding(Thickness{ 16,10,16,10 });
             button.Click([uri](IInspectable const&, RoutedEventArgs const&) { ShellExecuteW(nullptr, L"open", uri, nullptr, nullptr, SW_SHOWNORMAL); });
@@ -371,8 +371,8 @@ namespace winrt::AMOLED_WindowsSuite::implementation
         auto makeButton = [](hstring const& label, auto handler) {
             Button button;
             button.Content(box_value(label));
-            button.Background(Brush(36,36,36));
-            button.Foreground(Brush(245,245,245));
+            button.Background(MakeBrush(36,36,36));
+            button.Foreground(MakeBrush(245,245,245));
             button.CornerRadius(CornerRadius{ 8,8,8,8 });
             button.Padding(Thickness{ 12,8,12,8 });
             button.Click(handler);
