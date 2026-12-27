@@ -14,6 +14,7 @@
 #include <algorithm>
 #include <filesystem>
 #include <system_error>
+#include <iterator>
 
 #pragma comment(lib, "Psapi.lib")
 
@@ -361,7 +362,11 @@ namespace winrt::AMOLED_WindowsSuite::implementation
         page.Children().Append(MakeCard(browser));
         contentHost_.Content(page);
 
-        if (currentDirectory_.empty()) currentDirectory_ = std::filesystem::current_path();
+        if (currentDirectory_.empty()) {
+            std::error_code pathError;
+            currentDirectory_ = std::filesystem::current_path(pathError);
+            if (pathError) currentDirectory_ = L"C:\\";
+        }
         LoadDirectory(currentDirectory_);
     }
 
